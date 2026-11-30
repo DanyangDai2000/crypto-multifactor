@@ -87,12 +87,14 @@ def walkforward(alpha, fund_z, uni_map, dates):
     oos_nav = (1 + oos_net).cumprod()
     rec = pd.DataFrame(seg_recs)
     rec.to_csv(OUT / "walkforward_oos.csv", index=False)
+    _r = oos_net.iloc[1:]
     summary = pd.DataFrame([{
         "oos_from": str(oos_net.index[0].date()) if len(oos_net) else "",
         "oos_to": str(oos_net.index[-1].date()) if len(oos_net) else "",
         "n_segments": len(rec),
         "oos_nav": float(oos_nav.iloc[-1]) if len(oos_nav) else np.nan,
         "oos_sharpe": float(oos_net.mean() / oos_net.std() * np.sqrt(365)) if len(oos_net) else np.nan,
+        "oos_sharpe_drop_first": float(_r.mean() / _r.std() * np.sqrt(365)) if len(_r) else np.nan,
         "oos_max_dd": float((oos_nav / oos_nav.cummax() - 1).min()) if len(oos_nav) else np.nan,
         "distinct_picks": len(set(chosen)),
     }])
@@ -164,7 +166,8 @@ def bootstrap_ic(pool, fwd1, uni_map, dates, n_boot=400, block=21):
                      "nw_t": fr.newey_west_t(ic)})
     df = pd.DataFrame(rows)
     df.to_csv(OUT / "ic_bootstrap.csv", index=False)
-    print(f"  [3/7] bootstrap 完成，{int((df['share_neg'] > 0).sum())} 个因子的重采样分布含 0")
+    cross = int(((df["ci_lo"] <= 0) & (df["ci_hi"] >= 0)).sum())
+    print(f"  [3/7] bootstrap 完成，{cross} 个因子的 95% 区间跨 0（口径：CI 含 0，不是 share_neg>0）")
 
 
 # ---------------------------------------------------------------- P1-4 容量

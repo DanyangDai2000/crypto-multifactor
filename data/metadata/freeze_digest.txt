@@ -1,0 +1,7 @@
+root=01e16971bfe683b6
+files=1824
+bytes=353613451
+raw=090752d1eaf40268
+interim=00b40f1f7d02ed73
+processed=bcdda1d338210a0f
+metadata=9c943bf1d4c7bc74

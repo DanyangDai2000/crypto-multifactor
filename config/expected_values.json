@@ -1,0 +1,157 @@
+{
+  "schema": "1.0",
+  "label": "定型配置主链（λ=1 / 3D / buffer=2.0 / no cap；full 口径）",
+  "note": "报告正文只允许引用这里登记的数值。新增数字必须先登记，否则 verify expected 会把它列为未登记项。",
+  "config": {
+    "digest": "42c4758d2822",
+    "start": "2020-09-02",
+    "end": "2026-10-31",
+    "n_days": 2236
+  },
+  "values": [
+    {
+      "key": "nav_end",
+      "label": "期末净值",
+      "value": 2.900129,
+      "tol": 0.00001,
+      "unit": "x",
+      "source": "nav",
+      "group": "chain"
+    },
+    {
+      "key": "total_ret",
+      "label": "全样本总收益",
+      "value": 1.900129,
+      "tol": 0.00001,
+      "unit": "pct",
+      "source": "nav",
+      "group": "chain"
+    },
+    {
+      "key": "ann_ret",
+      "label": "年化收益（365 日几何）",
+      "value": 0.189828,
+      "tol": 0.00001,
+      "unit": "pct",
+      "source": "nav",
+      "group": "chain"
+    },
+    {
+      "key": "sharpe",
+      "label": "年化 Sharpe",
+      "value": 0.608822,
+      "tol": 0.00001,
+      "unit": "x",
+      "source": "nav",
+      "group": "chain"
+    },
+    {
+      "key": "max_dd",
+      "label": "最大回撤",
+      "value": -0.819678,
+      "tol": 0.00001,
+      "unit": "pct",
+      "source": "nav",
+      "group": "chain"
+    },
+    {
+      "key": "turnover_oneside",
+      "label": "日均单边换手",
+      "value": 0.007215,
+      "tol": 0.000001,
+      "unit": "pct",
+      "source": "nav",
+      "group": "chain"
+    },
+    {
+      "key": "total_cost",
+      "label": "累计交易成本（净值占比）",
+      "value": 0.02904,
+      "tol": 0.000001,
+      "unit": "pct",
+      "source": "nav",
+      "group": "chain"
+    },
+    {
+      "key": "total_funding",
+      "label": "累计 funding 现金流（净值占比）",
+      "value": -0.447939,
+      "tol": 0.000001,
+      "unit": "pct",
+      "source": "nav",
+      "group": "chain"
+    },
+    {
+      "key": "n_trades",
+      "label": "成交笔数",
+      "value": 330,
+      "tol": 0,
+      "unit": "count",
+      "source": "summary",
+      "group": "chain"
+    },
+    {
+      "key": "n_trade_days",
+      "label": "实际动仓日数",
+      "value": 121,
+      "tol": 0,
+      "unit": "count",
+      "source": "summary",
+      "group": "chain"
+    },
+    {
+      "key": "avg_holdings",
+      "label": "平均持仓币数",
+      "value": 9.874776,
+      "tol": 0.0001,
+      "unit": "count",
+      "source": "summary",
+      "group": "chain"
+    },
+    {
+      "key": "n_symbols_traded",
+      "label": "全样本涉及币种数",
+      "value": 58,
+      "tol": 0,
+      "unit": "count",
+      "source": "summary",
+      "group": "chain"
+    },
+    {
+      "key": "oos_ret",
+      "label": "后段诊断期收益（2024-12-31 基期）",
+      "value": -0.44336,
+      "tol": 0.00001,
+      "unit": "pct",
+      "source": "nav",
+      "group": "chain"
+    },
+    {
+      "key": "oos_sharpe_wf",
+      "label": "48 组 walk-forward OOS Sharpe（丢首日口径）",
+      "value": 0.356525,
+      "tol": 0.0001,
+      "unit": "x",
+      "source": "walkforward",
+      "group": "audit"
+    },
+    {
+      "key": "oos_sharpe_nested",
+      "label": "嵌套 walk-forward OOS Sharpe（丢首日口径）",
+      "value": 0.330513,
+      "tol": 0.0001,
+      "unit": "x",
+      "source": "nested",
+      "group": "audit"
+    },
+    {
+      "key": "dsr",
+      "label": "Deflated Sharpe Ratio",
+      "value": 0.602825,
+      "tol": 0.0001,
+      "unit": "x",
+      "source": "trials",
+      "group": "audit"
+    }
+  ]
+}

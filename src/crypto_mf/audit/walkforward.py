@@ -105,12 +105,19 @@ def main() -> None:
     oos_nav = (1 + oos).cumprod()
     rec = pd.DataFrame(recs)
     rec.to_csv(OUT / "wf2_oos.csv", index=False, encoding="utf-8-sig")
+    # 日收益单独落盘：报告 6.7 的 Sharpe 用「丢首日」口径（与 48 组 WF、定型满仓、BTC 同源），
+    # 该口径只能用日收益复算，不能从 cumprod 后的净值反推。
+    pd.DataFrame({"date": oos.index, "net_ret": oos.values}).to_csv(
+        OUT / "wf2_oos_daily.csv", index=False, encoding="utf-8-sig"
+    )
 
     dd = oos_nav / oos_nav.cummax() - 1
+    _r = oos.iloc[1:]
     summ = pd.DataFrame([{
         "oos_from": str(oos.index[0].date()), "oos_to": str(oos.index[-1].date()),
         "n_days": len(oos), "nav_end": float(oos_nav.iloc[-1]),
         "sharpe": float(oos.mean() / oos.std() * np.sqrt(365)),
+        "sharpe_drop_first": float(_r.mean() / _r.std() * np.sqrt(365)),
         "max_dd": float(dd.min()),
         "n_segments": len(rec),
         "distinct_picks": int(rec["picked"].nunique()),

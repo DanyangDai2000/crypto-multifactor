@@ -1,9 +1,11 @@
-"""校验入口：无前视 / 配置一致性 / 数据源。
+"""校验入口：无前视 / 配置一致性 / 数据源 / 期望值 / 数据冻结。
 
 用法：
     .venv/bin/python scripts/verify.py config
     .venv/bin/python scripts/verify.py lookahead
     .venv/bin/python scripts/verify.py data_source
+    .venv/bin/python scripts/verify.py expected [--with-audit]
+    .venv/bin/python scripts/verify.py freeze [--write]
     .venv/bin/python scripts/verify.py all
 """
 
@@ -18,18 +20,30 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from crypto_mf.utils.logging import banner  # noqa: E402
 
+# name -> (说明, 模块, 透传参数：{形参名: 触发开关})
 CHECKS = {
-    "config": ("配置一致性（定型参数只有一处出处）", "crypto_mf.verify.config_consistency"),
-    "lookahead": ("无前视（universe point-in-time 正确）", "crypto_mf.verify.lookahead"),
-    "data_source": ("数据源（Binance 原始文件与本地一致）", "crypto_mf.verify.data_source"),
+    "config": ("配置一致性（定型参数只有一处出处）", "crypto_mf.verify.config_consistency", {}),
+    "lookahead": ("无前视（universe point-in-time 正确）", "crypto_mf.verify.lookahead", {}),
+    "data_source": ("数据源（Binance 原始文件与本地一致）", "crypto_mf.verify.data_source", {}),
+    "expected": (
+        "期望值（报告主链的每个数字可从产物独立重算）",
+        "crypto_mf.verify.expected",
+        {"with_audit": "--with-audit"},
+    ),
+    "freeze": (
+        "数据冻结（输入文件的 sha256 与清单一致）",
+        "crypto_mf.verify.freeze",
+        {"write_mode": "--write"},
+    ),
 }
 
 
-def run(name: str) -> int:
-    note, mod_path = CHECKS[name]
+def run(name: str, argv: list) -> int:
+    note, mod_path, kw = CHECKS[name]
     banner(f"校验 · {name}  —  {note}", "-")
     mod = __import__(mod_path, fromlist=["main"])
-    code = mod.main()
+    kwargs = {param: (flag in argv) for param, flag in kw.items()}
+    code = mod.main(**kwargs)
     return 0 if code is None else int(code)
 
 
@@ -37,10 +51,10 @@ def main() -> int:
     ap = argparse.ArgumentParser(description="校验入口")
     ap.add_argument("check", nargs="?", help=" / ".join(CHECKS) + " / all")
     ap.add_argument("--list", action="store_true")
-    args = ap.parse_args()
+    args, extra = ap.parse_known_args()
 
     if args.list or not args.check:
-        for k, (note, _) in CHECKS.items():
+        for k, (note, _, _) in CHECKS.items():
             print(f"{k:<12s}{note}")
         return 0
 
@@ -49,9 +63,13 @@ def main() -> int:
     if bad:
         print(f"未知校验：{bad}；可选 {list(CHECKS)}")
         return 2
+    if args.check == "all" and extra:
+        print(f"提示：all 模式不接受额外参数 {extra}；请单跑某一项")
+        extra = []
+
     code = 0
     for n in names:
-        c = run(n)
+        c = run(n, extra)
         print(f"\n{'✓' if c == 0 else '✗'} {n} → {'PASS' if c == 0 else 'FAIL'}")
         code = code or c
     return code

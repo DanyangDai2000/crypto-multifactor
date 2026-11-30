@@ -1,0 +1,46 @@
+# crypto-multifactor 依赖锁定（阶段5 收口）
+#
+# 生成方式：.venv/bin/pip freeze（Python 3.9.6, macOS arm64）
+# 重建环境：
+#   python3.9 -m venv .venv
+#   .venv/bin/pip install -r requirements.txt
+#
+# 直接依赖（其余为 ccxt / requests 的传递依赖）：
+#   numpy / pandas   —— 因子计算与面板运算
+#   ccxt             —— Binance USDT-M 数据下载
+#   requests         —— REST 补数
+#   PyYAML           —— 读取 config/*.yaml（定型配置单一出处）
+#   matplotlib       —— 报告图表（audit 阶段的 figures）
+
+numpy==2.0.2
+pandas==2.3.3
+ccxt==4.5.64
+requests==2.32.5
+PyYAML==6.0.3
+matplotlib==3.9.4
+
+# ---- 以下为传递依赖，一并锁定以保证可复现 ----
+aiodns==3.6.1
+aiohappyeyeballs==2.6.1
+aiohttp==3.13.5
+aiosignal==1.4.0
+async-timeout==5.0.1
+attrs==26.1.0
+certifi==2026.10.23
+cffi==2.0.0
+charset-normalizer==3.5.2
+coincurve==21.0.0
+cryptography==50.0.2
+frozenlist==1.8.0
+idna==3.20
+multidict==6.7.1
+propcache==0.4.1
+pycares==4.11.0
+pycparser==2.23
+python-dateutil==3.0.0
+pytz==2026.6
+six==1.17.0
+typing_extensions==4.16.0
+tzdata==2026.6
+urllib3==2.6.3
+yarl==1.22.0

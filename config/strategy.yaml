@@ -1,0 +1,57 @@
+# 定型策略配置（阶段5 收口）
+#
+# 这是全项目「定型参数」的唯一出处。任何脚本不得再写死这些数字，
+# 一律通过 src/config.py 读取。改这里的值等于改策略，必须重跑全链路。
+#
+# 与 config/universe.yaml 的分工：
+#   universe.yaml → 池怎么造（阶段0，数据层）
+#   strategy.yaml → 池造好后怎么选币、怎么交易（阶段2~4，组合层）
+
+meta:
+  project: crypto-multifactor
+  config_version: 1
+  # 定型配置的人类可读标签，出现在各阶段输出的第一行
+  label: "lambda=1 / 3D / buffer=2.0 / no-cap"
+
+# ---------------------------------------------------------------- 回测区间
+backtest:
+  # 主回测起点（阶段3 起全部用这个）
+  start: "2020-09-01"
+  # 封存期起点：2025-01 之后不参与任何参数选择，只做样本外检验
+  oos_start: "2025-01-01"
+  # 初始资金（仅用于成交明细的 USDT 金额，不影响收益率口径）
+  init_capital: 100000.0
+
+# ---------------------------------------------------------------- 交易成本
+# 单边成本 = taker_fee + slippage，换手按双边计
+cost:
+  taker_fee: 0.0004      # 0.04%
+  slippage: 0.0005       # 0.05%
+
+# ---------------------------------------------------------------- 因子与评分
+alpha:
+  # 因子相对权重，score = Σ w_i * z_i（已方向对齐，越大越好）
+  factor_weights:
+    parkinson_30d: 1.0
+    vol_30d: 1.0
+    tail_count_30d: 0.5
+  # 横截面预处理：MAD 3σ 截断后做 z-score
+  winsor_k: 3.0
+  # tail_count_30d 的定义：过去 window 日内 |日收益| > abs_ret_threshold 的天数
+  tail_window: 30
+  tail_abs_ret_threshold: 0.20
+
+# ---------------------------------------------------------------- 组合约束
+portfolio:
+  # 持仓个数 K_t = min(max_k, floor(M_t / denom))；K_t < min_k 则空仓
+  max_k: 10
+  min_k: 5
+  denom: 3
+  # buffer：老持仓跌出前 ceil(K_t * buffer) 名才换出
+  buffer: 2.0
+  # 调仓频率（交易日）
+  rebalance_freq: 3
+  # funding 惩罚强度：score = alpha - lambda * z(funding_30d)
+  funding_lambda: 1.0
+  # 单币权重上限；null 表示不设上限（阶段3 已验证加 cap 只有代价没有收益）
+  weight_cap: null

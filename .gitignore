@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# macOS
+.DS_Store
+
+# 原始与可重建数据：体积大，从 Binance 重下
+data/raw/
+data/interim/
+data/processed/
+
+# 实验输出：可重跑
+artifacts/
+
+# 每次运行生成
+logs/
+
+# 保留：配置、元数据、数据字典、测试
+!config/*.yaml
+!data/metadata/

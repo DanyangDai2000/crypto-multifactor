@@ -1,0 +1,4 @@
+# 顶层目录（相对项目根目录）。改这里就能整体挪动，不用动代码。
+data: data
+artifacts: artifacts
+logs: logs

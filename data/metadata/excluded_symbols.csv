@@ -1,0 +1,164 @@
+symbol,base_asset,exclude_reason,detail
+1000BONKUSDC,1000BONKUSDC,non_usdt_quote,非 USDT 计价（quote=USDC），非 USDT-M 永续，剔除
+1000LUNCBUSD,1000LUNCBUSD,non_usdt_quote,非 USDT 计价（quote=BUSD），非 USDT-M 永续，剔除
+1000PEPEUSDC,1000PEPEUSDC,non_usdt_quote,非 USDT 计价（quote=USDC），非 USDT-M 永续，剔除
+1000SHIBBUSD,1000SHIBBUSD,non_usdt_quote,非 USDT 计价（quote=BUSD），非 USDT-M 永续，剔除
+1000SHIBUSDC,1000SHIBUSDC,non_usdt_quote,非 USDT 计价（quote=USDC），非 USDT-M 永续，剔除
+AAPLUSDT,AAPL,stock,美股代币（tokenized stock），非 crypto，剔除
+AAVEUSDC,AAVEUSDC,non_usdt_quote,非 USDT 计价（quote=USDC），非 USDT-M 永续，剔除
+ABBVUSDT,ABBV,stock,美股代币（tokenized stock），非 crypto，剔除
+ADABUSD,ADABUSD,non_usdt_quote,非 USDT 计价（quote=BUSD），非 USDT-M 永续，剔除
+ADAUSDC,ADAUSDC,non_usdt_quote,非 USDT 计价（quote=USDC），非 USDT-M 永续，剔除
+AERGOUSDTSETTLEDSETTLED,AERGOUSDTSETTLED,non_usdt_quote,非 USDT 计价（quote=未知），非 USDT-M 永续，剔除
+AGIXBUSD,AGIXBUSD,non_usdt_quote,非 USDT 计价（quote=BUSD），非 USDT-M 永续，剔除
+AMBBUSD,AMBBUSD,non_usdt_quote,非 USDT 计价（quote=BUSD），非 USDT-M 永续，剔除
+AMDUSDT,AMD,stock,美股代币（tokenized stock），非 crypto，剔除
+AMGNUSDT,AMGN,stock,美股代币（tokenized stock），非 crypto，剔除
+AMZNUSDT,AMZN,stock,美股代币（tokenized stock），非 crypto，剔除
+ANCBUSD,ANCBUSD,non_usdt_quote,非 USDT 计价（quote=BUSD），非 USDT-M 永续，剔除
+APEBUSD,APEBUSD,non_usdt_quote,非 USDT 计价（quote=BUSD），非 USDT-M 永续，剔除
+APTBUSD,APTBUSD,non_usdt_quote,非 USDT 计价（quote=BUSD），非 USDT-M 永续，剔除
+ARBUSDC,ARBUSDC,non_usdt_quote,非 USDT 计价（quote=USDC），非 USDT-M 永续，剔除
+AUCTIONBUSD,AUCTIONBUSD,non_usdt_quote,非 USDT 计价（quote=BUSD），非 USDT-M 永续，剔除
+AVAXBUSD,AVAXBUSD,non_usdt_quote,非 USDT 计价（quote=BUSD），非 USDT-M 永续，剔除
+AVAXUSDC,AVAXUSDC,non_usdt_quote,非 USDT 计价（quote=USDC），非 USDT-M 永续，剔除
+BABAUSDT,BABA,stock,美股代币（tokenized stock），非 crypto，剔除
+BCHUSDC,BCHUSDC,non_usdt_quote,非 USDT 计价（quote=USDC），非 USDT-M 永续，剔除
+BIOUSDC,BIOUSDC,non_usdt_quote,非 USDT 计价（quote=USDC），非 USDT-M 永续，剔除
+BNBBUSD,BNBBUSD,non_usdt_quote,非 USDT 计价（quote=BUSD），非 USDT-M 永续，剔除
+BNBUSDC,BNBUSDC,non_usdt_quote,非 USDT 计价（quote=USDC），非 USDT-M 永续，剔除
+BOMEUSDC,BOMEUSDC,non_usdt_quote,非 USDT 计价（quote=USDC），非 USDT-M 永续，剔除
+BTCBUSD,BTCBUSD,non_usdt_quote,非 USDT 计价（quote=BUSD），非 USDT-M 永续，剔除
+BTCBUSD_210129,BTCBUSD,delivery,交割合约（_YYMMDD 结尾），非永续，§6.1 剔除
+BTCBUSD_210226,BTCBUSD,delivery,交割合约（_YYMMDD 结尾），非永续，§6.1 剔除
+BTCU,BTCU,non_usdt_quote,非 USDT 计价（quote=U），非 USDT-M 永续，剔除
+BTCUSD1,BTCUSD1,non_usdt_quote,非 USDT 计价（quote=USD1），非 USDT-M 永续，剔除
+BTCUSDC,BTCUSDC,non_usdt_quote,非 USDT 计价（quote=USDC），非 USDT-M 永续，剔除
+BTCUSDT_210326,BTC,delivery,交割合约（_YYMMDD 结尾），非永续，§6.1 剔除
+BTCUSDT_210625,BTC,delivery,交割合约（_YYMMDD 结尾），非永续，§6.1 剔除
+BTCUSDT_210924,BTC,delivery,交割合约（_YYMMDD 结尾），非永续，§6.1 剔除
+BTCUSDT_211231,BTC,delivery,交割合约（_YYMMDD 结尾），非永续，§6.1 剔除
+BTCUSDT_220325,BTC,delivery,交割合约（_YYMMDD 结尾），非永续，§6.1 剔除
+BTCUSDT_220624,BTC,delivery,交割合约（_YYMMDD 结尾），非永续，§6.1 剔除
+BTCUSDT_220930,BTC,delivery,交割合约（_YYMMDD 结尾），非永续，§6.1 剔除
+BTCUSDT_221230,BTC,delivery,交割合约（_YYMMDD 结尾），非永续，§6.1 剔除
+BTCUSDT_230331,BTC,delivery,交割合约（_YYMMDD 结尾），非永续，§6.1 剔除
+BTCUSDT_230630,BTC,delivery,交割合约（_YYMMDD 结尾），非永续，§6.1 剔除
+BTCUSDT_230929,BTC,delivery,交割合约（_YYMMDD 结尾），非永续，§6.1 剔除
+BTCUSDT_231229,BTC,delivery,交割合约（_YYMMDD 结尾），非永续，§6.1 剔除
+BTCUSDT_240329,BTC,delivery,交割合约（_YYMMDD 结尾），非永续，§6.1 剔除
+BTCUSDT_240628,BTC,delivery,交割合约（_YYMMDD 结尾），非永续，§6.1 剔除
+BTCUSDT_240927,BTC,delivery,交割合约（_YYMMDD 结尾），非永续，§6.1 剔除
+BTCUSDT_241227,BTC,delivery,交割合约（_YYMMDD 结尾），非永续，§6.1 剔除
+BTCUSDT_250328,BTC,delivery,交割合约（_YYMMDD 结尾），非永续，§6.1 剔除
+BTCUSDT_250627,BTC,delivery,交割合约（_YYMMDD 结尾），非永续，§6.1 剔除
+BTCUSDT_250926,BTC,delivery,交割合约（_YYMMDD 结尾），非永续，§6.1 剔除
+BTCUSDT_251226,BTC,delivery,交割合约（_YYMMDD 结尾），非永续，§6.1 剔除
+BTCUSDT_260327,BTC,delivery,交割合约（_YYMMDD 结尾），非永续，§6.1 剔除
+BTCUSDT_260626,BTC,delivery,交割合约（_YYMMDD 结尾），非永续，§6.1 剔除
+BTCUSDT_260925,BTC,delivery,交割合约（_YYMMDD 结尾），非永续，§6.1 剔除
+BTCUSDT_261225,BTC,delivery,交割合约（_YYMMDD 结尾），非永续，§6.1 剔除
+BTCUSDT_270326,BTC,delivery,交割合约（_YYMMDD 结尾），非永续，§6.1 剔除
+COINUSDT,COIN,stock,美股代币（tokenized stock），非 crypto，剔除
+CRVUSDC,CRVUSDC,non_usdt_quote,非 USDT 计价（quote=USDC），非 USDT-M 永续，剔除
+CVXBUSD,CVXBUSD,non_usdt_quote,非 USDT 计价（quote=BUSD），非 USDT-M 永续，剔除
+DATAIPUSDC,DATAIPUSDC,non_usdt_quote,非 USDT 计价（quote=USDC），非 USDT-M 永续，剔除
+DISUSDT,DIS,stock,美股代币（tokenized stock），非 crypto，剔除
+DODOBUSD,DODOBUSD,non_usdt_quote,非 USDT 计价（quote=BUSD），非 USDT-M 永续，剔除
+DOGEBUSD,DOGEBUSD,non_usdt_quote,非 USDT 计价（quote=BUSD），非 USDT-M 永续，剔除
+DOGEUSDC,DOGEUSDC,non_usdt_quote,非 USDT 计价（quote=USDC），非 USDT-M 永续，剔除
+DOTBUSD,DOTBUSD,non_usdt_quote,非 USDT 计价（quote=BUSD），非 USDT-M 永续，剔除
+EIDOUSDT,EIDO,stock,美股代币（tokenized stock），非 crypto，剔除
+ENAUSDC,ENAUSDC,non_usdt_quote,非 USDT 计价（quote=USDC），非 USDT-M 永续，剔除
+ETCBUSD,ETCBUSD,non_usdt_quote,非 USDT 计价（quote=BUSD），非 USDT-M 永续，剔除
+ETHBTC,ETHBTC,non_usdt_quote,非 USDT 计价（quote=BTC），非 USDT-M 永续，剔除
+ETHBUSD,ETHBUSD,non_usdt_quote,非 USDT 计价（quote=BUSD），非 USDT-M 永续，剔除
+ETHFIUSDC,ETHFIUSDC,non_usdt_quote,非 USDT 计价（quote=USDC），非 USDT-M 永续，剔除
+ETHU,ETHU,non_usdt_quote,非 USDT 计价（quote=U），非 USDT-M 永续，剔除
+ETHUSD1,ETHUSD1,non_usdt_quote,非 USDT 计价（quote=USD1），非 USDT-M 永续，剔除
+ETHUSDC,ETHUSDC,non_usdt_quote,非 USDT 计价（quote=USDC），非 USDT-M 永续，剔除
+ETHUSDT_210326,ETH,delivery,交割合约（_YYMMDD 结尾），非永续，§6.1 剔除
+ETHUSDT_210625,ETH,delivery,交割合约（_YYMMDD 结尾），非永续，§6.1 剔除
+ETHUSDT_210924,ETH,delivery,交割合约（_YYMMDD 结尾），非永续，§6.1 剔除
+ETHUSDT_211231,ETH,delivery,交割合约（_YYMMDD 结尾），非永续，§6.1 剔除
+ETHUSDT_220325,ETH,delivery,交割合约（_YYMMDD 结尾），非永续，§6.1 剔除
+ETHUSDT_220624,ETH,delivery,交割合约（_YYMMDD 结尾），非永续，§6.1 剔除
+ETHUSDT_220930,ETH,delivery,交割合约（_YYMMDD 结尾），非永续，§6.1 剔除
+ETHUSDT_221230,ETH,delivery,交割合约（_YYMMDD 结尾），非永续，§6.1 剔除
+ETHUSDT_230331,ETH,delivery,交割合约（_YYMMDD 结尾），非永续，§6.1 剔除
+ETHUSDT_230630,ETH,delivery,交割合约（_YYMMDD 结尾），非永续，§6.1 剔除
+ETHUSDT_230929,ETH,delivery,交割合约（_YYMMDD 结尾），非永续，§6.1 剔除
+ETHUSDT_231229,ETH,delivery,交割合约（_YYMMDD 结尾），非永续，§6.1 剔除
+ETHUSDT_240329,ETH,delivery,交割合约（_YYMMDD 结尾），非永续，§6.1 剔除
+ETHUSDT_240628,ETH,delivery,交割合约（_YYMMDD 结尾），非永续，§6.1 剔除
+ETHUSDT_240927,ETH,delivery,交割合约（_YYMMDD 结尾），非永续，§6.1 剔除
+ETHUSDT_241227,ETH,delivery,交割合约（_YYMMDD 结尾），非永续，§6.1 剔除
+ETHUSDT_250328,ETH,delivery,交割合约（_YYMMDD 结尾），非永续，§6.1 剔除
+ETHUSDT_250627,ETH,delivery,交割合约（_YYMMDD 结尾），非永续，§6.1 剔除
+ETHUSDT_250926,ETH,delivery,交割合约（_YYMMDD 结尾），非永续，§6.1 剔除
+ETHUSDT_251226,ETH,delivery,交割合约（_YYMMDD 结尾），非永续，§6.1 剔除
+ETHUSDT_260327,ETH,delivery,交割合约（_YYMMDD 结尾），非永续，§6.1 剔除
+ETHUSDT_260626,ETH,delivery,交割合约（_YYMMDD 结尾），非永续，§6.1 剔除
+ETHUSDT_260925,ETH,delivery,交割合约（_YYMMDD 结尾），非永续，§6.1 剔除
+ETHUSDT_261225,ETH,delivery,交割合约（_YYMMDD 结尾），非永续，§6.1 剔除
+ETHUSDT_270326,ETH,delivery,交割合约（_YYMMDD 结尾），非永续，§6.1 剔除
+EWZSUSDT,EWZS,stock,美股代币（tokenized stock），非 crypto，剔除
+FILBUSD,FILBUSD,non_usdt_quote,非 USDT 计价（quote=BUSD），非 USDT-M 永续，剔除
+FILUSDC,FILUSDC,non_usdt_quote,非 USDT 计价（quote=USDC），非 USDT-M 永续，剔除
+FTMBUSD,FTMBUSD,non_usdt_quote,非 USDT 计价（quote=BUSD），非 USDT-M 永续，剔除
+FTTBUSD,FTTBUSD,non_usdt_quote,非 USDT 计价（quote=BUSD），非 USDT-M 永续，剔除
+GALABUSD,GALABUSD,non_usdt_quote,非 USDT 计价（quote=BUSD），非 USDT-M 永续，剔除
+GALBUSD,GALBUSD,non_usdt_quote,非 USDT 计价（quote=BUSD），非 USDT-M 永续，剔除
+GMEUSDT,GME,stock,美股代币（tokenized stock），非 crypto，剔除
+GMTBUSD,GMTBUSD,non_usdt_quote,非 USDT 计价（quote=BUSD），非 USDT-M 永续，剔除
+HBARUSDC,HBARUSDC,non_usdt_quote,非 USDT 计价（quote=USDC），非 USDT-M 永续，剔除
+ICPBUSD,ICPBUSD,non_usdt_quote,非 USDT 计价（quote=BUSD），非 USDT-M 永续，剔除
+ICPUSDT_SETTLED,ICPUSDT_,non_usdt_quote,非 USDT 计价（quote=未知），非 USDT-M 永续，剔除
+IPUSDC,IPUSDC,non_usdt_quote,非 USDT 计价（quote=USDC），非 USDT-M 永续，剔除
+KAITOUSDC,KAITOUSDC,non_usdt_quote,非 USDT 计价（quote=USDC），非 USDT-M 永续，剔除
+LDOBUSD,LDOBUSD,non_usdt_quote,非 USDT 计价（quote=BUSD），非 USDT-M 永续，剔除
+LEVERBUSD,LEVERBUSD,non_usdt_quote,非 USDT 计价（quote=BUSD），非 USDT-M 永续，剔除
+LINKBUSD,LINKBUSD,non_usdt_quote,非 USDT 计价（quote=BUSD），非 USDT-M 永续，剔除
+LINKUSDC,LINKUSDC,non_usdt_quote,非 USDT 计价（quote=USDC），非 USDT-M 永续，剔除
+LTCBUSD,LTCBUSD,non_usdt_quote,非 USDT 计价（quote=BUSD），非 USDT-M 永续，剔除
+LTCUSDC,LTCUSDC,non_usdt_quote,非 USDT 计价（quote=USDC），非 USDT-M 永续，剔除
+LUNA2BUSD,LUNA2BUSD,non_usdt_quote,非 USDT 计价（quote=BUSD），非 USDT-M 永续，剔除
+LUNABUSD,LUNABUSD,non_usdt_quote,非 USDT 计价（quote=BUSD），非 USDT-M 永续，剔除
+MATICBUSD,MATICBUSD,non_usdt_quote,非 USDT 计价（quote=BUSD），非 USDT-M 永续，剔除
+MATICUSDC,MATICUSDC,non_usdt_quote,非 USDT 计价（quote=USDC），非 USDT-M 永续，剔除
+MELIUSDT,MELI,stock,美股代币（tokenized stock），非 crypto，剔除
+METAUSDT,META,stock,美股代币（tokenized stock），非 crypto，剔除
+MSFTUSDT,MSFT,stock,美股代币（tokenized stock），非 crypto，剔除
+MSTRUSDT,MSTR,stock,美股代币（tokenized stock），非 crypto，剔除
+NEARBUSD,NEARBUSD,non_usdt_quote,非 USDT 计价（quote=BUSD），非 USDT-M 永续，剔除
+NEARUSDC,NEARUSDC,non_usdt_quote,非 USDT 计价（quote=USDC），非 USDT-M 永续，剔除
+NEOUSDC,NEOUSDC,non_usdt_quote,非 USDT 计价（quote=USDC），非 USDT-M 永续，剔除
+NFLXUSDT,NFLX,stock,美股代币（tokenized stock），非 crypto，剔除
+NVDAUSDT,NVDA,stock,美股代币（tokenized stock），非 crypto，剔除
+ORDIUSDC,ORDIUSDC,non_usdt_quote,非 USDT 计价（quote=USDC），非 USDT-M 永续，剔除
+OXYUSDT,OXY,stock,美股代币（tokenized stock），非 crypto，剔除
+PENGUUSDC,PENGUUSDC,non_usdt_quote,非 USDT 计价（quote=USDC），非 USDT-M 永续，剔除
+PFEUSDT,PFE,stock,美股代币（tokenized stock），非 crypto，剔除
+PHBBUSD,PHBBUSD,non_usdt_quote,非 USDT 计价（quote=BUSD），非 USDT-M 永续，剔除
+PNUTUSDC,PNUTUSDC,non_usdt_quote,非 USDT 计价（quote=USDC），非 USDT-M 永续，剔除
+PYPLUSDT,PYPL,stock,美股代币（tokenized stock），非 crypto，剔除
+SANDBUSD,SANDBUSD,non_usdt_quote,非 USDT 计价（quote=BUSD），非 USDT-M 永续，剔除
+SMRUSDT,SMR,stock,美股代币（tokenized stock），非 crypto，剔除
+SOLBUSD,SOLBUSD,non_usdt_quote,非 USDT 计价（quote=BUSD），非 USDT-M 永续，剔除
+SOLUSDC,SOLUSDC,non_usdt_quote,非 USDT 计价（quote=USDC），非 USDT-M 永续，剔除
+SPCXUSD1,SPCXUSD1,non_usdt_quote,非 USDT 计价（quote=USD1），非 USDT-M 永续，剔除
+SUIUSDC,SUIUSDC,non_usdt_quote,非 USDT 计价（quote=USDC），非 USDT-M 永续，剔除
+TIAUSDC,TIAUSDC,non_usdt_quote,非 USDT 计价（quote=USDC），非 USDT-M 永续，剔除
+TLMBUSD,TLMBUSD,non_usdt_quote,非 USDT 计价（quote=BUSD），非 USDT-M 永续，剔除
+TRUMPUSDC,TRUMPUSDC,non_usdt_quote,非 USDT 计价（quote=USDC），非 USDT-M 永续，剔除
+TRXBUSD,TRXBUSD,non_usdt_quote,非 USDT 计价（quote=BUSD），非 USDT-M 永续，剔除
+TSLAUSDT,TSLA,stock,美股代币（tokenized stock），非 crypto，剔除
+UNIBUSD,UNIBUSD,non_usdt_quote,非 USDT 计价（quote=BUSD），非 USDT-M 永续，剔除
+UNIUSDC,UNIUSDC,non_usdt_quote,非 USDT 计价（quote=USDC），非 USDT-M 永续，剔除
+WAVESBUSD,WAVESBUSD,non_usdt_quote,非 USDT 计价（quote=BUSD），非 USDT-M 永续，剔除
+WIFUSDC,WIFUSDC,non_usdt_quote,非 USDT 计价（quote=USDC），非 USDT-M 永续，剔除
+WLDUSDC,WLDUSDC,non_usdt_quote,非 USDT 计价（quote=USDC），非 USDT-M 永续，剔除
+WLFIUSDC,WLFIUSDC,non_usdt_quote,非 USDT 计价（quote=USDC），非 USDT-M 永续，剔除
+XRPBUSD,XRPBUSD,non_usdt_quote,非 USDT 计价（quote=BUSD），非 USDT-M 永续，剔除
+XRPUSDC,XRPUSDC,non_usdt_quote,非 USDT 计价（quote=USDC），非 USDT-M 永续，剔除
+ZECUSDC,ZECUSDC,non_usdt_quote,非 USDT 计价（quote=USDC），非 USDT-M 永续，剔除

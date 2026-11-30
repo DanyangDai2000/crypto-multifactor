@@ -1,0 +1,40 @@
+# Universe 构造规则固化（对应 scripts/build_universe.py）
+# 修改本文件前，先同步改脚本里的对应常量，避免配置与代码不一致。
+
+universe:
+  # 合约范围
+  quote_asset: USDT
+  contract_type: PERPETUAL
+  market_type: USDT-M
+
+  # 成熟期：上市满 180 根日 K 才进候选
+  # （days_since_start 日历天数 >= 179，因根数 = 日历天数 + 1，首根算第 1 根）
+  min_listing_days: 180
+
+  # 流动性排名：用近 30 日 quote_volume 均值（不用 close×volume 近似）
+  lookback_volume_days: 30
+
+  # 近 30 日缺失容忍：允许缺 1 根（Binance 早期每月固有缺 1 根），缺 >= 2 根剔除
+  max_missing_days_30d: 1
+
+  # 池大小：M_t >= top_n 取 Top_n；min_monthly_symbols <= M_t < top_n 全部纳入；M_t < min_monthly_symbols 空仓
+  top_n: 30
+  min_monthly_symbols: 15
+
+  # 主回测起点：连续 start_after_consecutive_months 个月 M_t >= start_min_monthly_symbols 的首月
+  start_after_consecutive_months: 3
+  start_min_monthly_symbols: 20
+
+  # data_end 口径：最后有成交（quote_volume > 0）的 K 线日（关键修正，识别僵尸币）
+  data_end_rule: last_quote_volume_positive_date
+
+  # 近 30 日零成交剔除（下架占位 K 线 volume=0）
+  drop_zero_volume_30d: true
+
+# 实盘观察版 universe（比研究回测更严格）
+live_universe:
+  require_recent_volume_30d: true       # 最近 30 日 quote_volume > 0
+  require_currently_listed: true        # 当前 exchangeInfo 在交易
+  exclude_too_short: true               # 非 too_short
+  exclude_delisted: true                # 非 delisted
+  extra_min_abs_quote_volume: true      # Top30 排名外再加绝对成交额下限，排除低流动性小币

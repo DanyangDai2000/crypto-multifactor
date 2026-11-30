@@ -95,9 +95,13 @@ def stage4_robustness() -> None:
 
 
 def audit() -> None:
-    """尽调审计链：报告第 2/3/6 章的支撑证据（不进默认 pipeline）。"""
-    from crypto_mf.audit import figures, inference, rigor, rigor2, sign_audit, walkforward
-    for m in (sign_audit, inference, walkforward, rigor, rigor2, figures):
+    """尽调审计链：报告第 2/3/6 章的支撑证据（不进默认 pipeline）。
+
+    顺序有依赖：tables 汇总的 neutralize / bootstrap 两项读 rigor 与 inference 的产物，
+    因此必须排在它们之后；figures 只读最终 nav，放最后。
+    """
+    from crypto_mf.audit import figures, inference, rigor, rigor2, sign_audit, tables, walkforward
+    for m in (sign_audit, inference, walkforward, rigor, rigor2, tables, figures):
         _call(m.main)
 
 

@@ -39,6 +39,7 @@ SUMMARY_FILE = STAGE2 / "final" / "summary.csv"
 WF_FILE = ROOT / "artifacts" / "rigor" / "walkforward_summary.csv"
 NESTED_FILE = ROOT / "artifacts" / "dd_audit" / "wf2_summary.csv"
 TRIALS_FILE = ROOT / "artifacts" / "rigor" / "trials2.csv"
+BETA_FILE = ROOT / "artifacts" / "report_tables" / "beta_attr_summary.csv"
 REPORT_DIR = ROOT / "artifacts" / "verify"
 
 PERIODS_PER_YEAR = 365
@@ -118,6 +119,11 @@ def recompute_audit() -> Dict[str, float]:
         out["oos_sharpe_nested"] = float(s[key])
     if TRIALS_FILE.exists():
         out["dsr"] = float(pd.read_csv(TRIALS_FILE).iloc[0]["dsr"])
+    if BETA_FILE.exists():
+        b = pd.read_csv(BETA_FILE, encoding="utf-8-sig").set_index("segment")
+        out["gross_log_full"] = float(b.loc["全样本", "port_log"])
+        out["beta_share_full"] = float(b.loc["全样本", "beta_share"])
+        out["beta_share_oos"] = float(b.loc["后段诊断期", "beta_share"])
     return out
 
 

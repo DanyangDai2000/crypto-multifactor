@@ -7,7 +7,7 @@
   ic_bootstrap.csv       block bootstrap 的 IC 置信区间
   capacity.csv           PIT 可交易容量（ADV 约束下的 AUM 上限）
   holding_bridge.csv     IC 持有期与组合持有期的桥梁
-  beta_attr.csv          滚动 beta 归因（β·r_BTC + α + 残差）
+  beta_attr.csv          滚动 beta 归因（β·r_BTC + α，日度；简单收益口径，仅作过程产物）
   trials.csv             试验次数与 Deflated Sharpe
 
 运行：.venv/bin/python scripts/run_stage.py audit
@@ -233,8 +233,9 @@ def beta_attr(uni_map, dates):
                         "beta_contrib": beta_t * btc, "alpha": alpha_t}).dropna()
     out.index.name = "date"
     out.to_csv(OUT / "beta_attr.csv")
-    print(f"  [6/7] beta 归因：平均 β {out['beta60'].mean():.2f}，"
-          f"β 累计贡献 {out['beta_contrib'].sum():.2f}，α 累计 {out['alpha'].sum():.2f}")
+    print(f"  [6/7] beta 归因：平均 β {out['beta60'].mean():.2f}；"
+          f"简单逐日和（非对数、非复利）β {out['beta_contrib'].sum():.2f} / α {out['alpha'].sum():.2f}"
+          f"——报告用对数口径，见 report_tables/beta_attr_summary.csv")
 
 
 # ---------------------------------------------------------------- P0-2 试验次数与 DSR

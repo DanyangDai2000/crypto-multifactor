@@ -10,6 +10,7 @@ artifacts/report_tables/，正文只从这些文件抄数，避免手工复制�
   ic_monthly.csv         21D 前瞻、每 21 日取样（非重叠）的 IC 与 t
   funding_freq.csv       结算频率分布（8h / 4h / 1h）：记录数、合约数、生效区间
   log_attribution.csv    日度对数收益逐日累加的可加归因（gross / cost / funding / total）
+  beta_attr_summary.csv  beta 归因（对数可加，与 log_attribution 的 gross_log 逐位闭合）
   neutralize.csv         2/4/5 控分层残差 IC 与 t，符号统一为「越大越好」口径
   bootstrap_block.csv    块长 10/21/42 的 95% 区间与重采样中为负的比例
 
@@ -207,6 +208,52 @@ def log_attribution() -> pd.DataFrame:
     return df
 
 
+# ------------------------------------------------------------------ 4b. beta 归因（对数可加）
+def beta_attribution() -> pd.DataFrame:
+    """beta 归因，必须与 4.5 用同一序列、同一聚合算子（对数），否则无法对账。
+
+    旧 6.5 表头写「组合累计（对数）+3.17」，实际是 Σ(β_t·r_t) 与 Σr_t 的
+    **简单收益逐日和**（arithmetic），既不加复利也不对数，与 4.5 的
+    Σlog(1+g) = 1.5321 是两种算子，不可能同时成立。这里改为：
+
+        log(1+g_t) = log(1+β_t·r_BTC,t) + 残差_t
+
+    逐日闭合、逐段加总闭合，且 Σlog(1+g) 与 log_attribution 的 gross_log 逐位相等。
+    首 59 日 β 用 60D 窗口的首个估计回填（bfill），使 2,236 日全覆盖——否则
+    beta_attr.csv 会少 59 天，与 4.5 差 0.0117 对数点而无法解释。
+    """
+    nav = pd.read_csv(ARTIFACTS / "stage2_portfolio/final" / "nav.csv",
+                      index_col=0, parse_dates=True)
+    g = nav["gross_ret"].astype(float)
+    r = nav["nav_btc"].pct_change().fillna(0.0)
+    beta = (g.rolling(60).cov(r) / r.rolling(60).var()).bfill()
+    b = beta * r
+    lg, lb = np.log1p(g), np.log1p(b)
+
+    base = g.index[g.index < pd.Timestamp(cfg.OOS_START)][-1]
+    segs = [("全样本", g.index), ("后段诊断期", g.index[g.index > base])]
+
+    ref = pd.read_csv(OUT / "log_attribution.csv").set_index("segment")["gross_log"]
+    rows = []
+    for name, idx in segs:
+        L, B = float(lg.loc[idx].sum()), float(lb.loc[idx].sum())
+        A, AB = float(g.loc[idx].sum()), float(b.loc[idx].sum())
+        rows.append({"segment": name, "days": len(idx),
+                     "port_log": L, "beta_log": B, "resid_log": L - B,
+                     "beta_share": B / L, "mean_beta": float(beta.loc[idx].mean()),
+                     "port_simple_sum": A, "beta_simple_sum": AB,
+                     "beta_share_simple": AB / A,
+                     "gap_vs_45": L - float(ref[name])})
+    df = pd.DataFrame(rows)
+    df.to_csv(OUT / "beta_attr_summary.csv", index=False, encoding="utf-8-sig")
+    gap = float(df["gap_vs_45"].abs().max())
+    if gap > 1e-9:
+        raise AssertionError(f"beta 归因与 4.5 的 gross_log 不闭合：{gap:.3e}")
+    log("[4b] beta_attr_summary.csv  (log 口径，与 4.5 gross_log 最大偏差 %.2e)" % gap)
+    log(df.round(4).to_string(index=False))
+    return df
+
+
 # ------------------------------------------------------------------ 5. 中性化分层
 # rigor2.neutralize_layers 对所有因子统一做 s = z × (−1)，所以 age_days / down_up_30d
 # 这两行在原始 CSV 里是负号。报告 3.6 用「越大越好」口径（正 = 值越大、未来收益越高），
@@ -268,6 +315,7 @@ def main() -> None:
     ic_monthly()
     funding_freq()
     log_attribution()
+    beta_attribution()
     neutralize_table()
     bootstrap_table()
     log("\n完成：" + str(OUT))

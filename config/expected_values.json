@@ -152,6 +152,33 @@
       "unit": "x",
       "source": "trials",
       "group": "audit"
+    },
+    {
+      "key": "gross_log_full",
+      "label": "全样本毛收益（对数逐日累加，4.5 与 6.5 共用）",
+      "value": 1.532116,
+      "tol": 0.00001,
+      "unit": "x",
+      "source": "beta",
+      "group": "audit"
+    },
+    {
+      "key": "beta_share_full",
+      "label": "全样本 beta 占毛对数收益比例",
+      "value": 0.561244,
+      "tol": 0.0001,
+      "unit": "pct",
+      "source": "beta",
+      "group": "audit"
+    },
+    {
+      "key": "beta_share_oos",
+      "label": "后段诊断期 beta 占毛对数收益比例",
+      "value": 0.77775,
+      "tol": 0.0001,
+      "unit": "pct",
+      "source": "beta",
+      "group": "audit"
     }
   ]
 }

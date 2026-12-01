@@ -56,6 +56,9 @@ def walkforward(alpha, fund_z, uni_map, dates):
 
     net_df = pd.DataFrame({f"lam{k[0]}_f{k[1]}_b{k[2]}": v for k, v in nets.items()})
     net_df.index = pd.DatetimeIndex(dates)
+    # 落盘候选收益矩阵：overfit 的 RC / SPA / PBO 直接复用，不必重跑 48 组
+    net_df.index.name = "date"
+    net_df.to_csv(OUT / "walkforward_nets.csv")
 
     # walk-forward：每 6 个月用「训练窗」Sharpe 选参，应用到下一段
     months = pd.Series(net_df.index.to_period("M")).drop_duplicates().sort_values().tolist()
@@ -240,14 +243,13 @@ def beta_attr(uni_map, dates):
 
 # ---------------------------------------------------------------- P0-2 试验次数与 DSR
 def trials(grid):
-    # 已做过的试验：37 因子 × 13 检测 + 参数网格 + tradable 网格 + beta 网格 + 风控网格
-    n_factor_tests = 37 * 13
-    n_param_grid = 48
-    n_sens = 40
-    n_tradable = 24
-    n_beta = 9
-    n_risk = 15
-    total = n_factor_tests + n_param_grid + n_sens + n_tradable + n_beta + n_risk
+    # 试验次数不再手写：由 trials_ledger 逐项求和（见 audit/ledger.py）
+    from crypto_mf.audit import ledger as lg
+
+    led = lg.build_ledger()
+    total = int(led.loc[led["group"] == "合计", "count"].iloc[0])
+    n_factor_tests = int(led.loc[led["group"] == "因子单因子检验", "count"].iloc[0])
+    n_param_trials = total - n_factor_tests
 
     s = pd.read_csv(ARTIFACTS / "stage2_portfolio" / "final" / "summary.csv").iloc[0]
     nav = pd.read_csv(ARTIFACTS / "stage2_portfolio" / "final" / "nav.csv",
@@ -263,10 +265,11 @@ def trials(grid):
     den = math.sqrt(1 - skew * sr + (kurt - 1) / 4 * sr ** 2)
     dsr = _norm_cdf(num / den) if den > 0 else np.nan
 
-    row = {"n_factor_tests": n_factor_tests, "n_param_trials": n_param_grid + n_sens + n_tradable + n_beta + n_risk,
+    row = {"n_factor_tests": n_factor_tests, "n_param_trials": n_param_trials,
            "n_total": total, "sharpe_obs": sr, "sharpe_expected_max": sr0, "dsr": dsr, "n_days": n}
     pd.DataFrame([row]).to_csv(OUT / "trials.csv", index=False)
-    print(f"  [7/7] 试验数 {total}，观测 Sharpe {sr:.3f}，N 次试验下的期望最大 {sr0:.3f}，DSR {dsr:.3f}")
+    print(f"  [7/7] 试验数 {total}（账本求和，旧口径 617），观测 Sharpe {sr:.3f}，"
+          f"N 次试验下的期望最大 {sr0:.3f}，DSR {dsr:.3f}")
 
 
 def _norm_cdf(x):

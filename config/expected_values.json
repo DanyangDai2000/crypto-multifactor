@@ -146,11 +146,65 @@
     },
     {
       "key": "dsr",
-      "label": "Deflated Sharpe Ratio",
-      "value": 0.602825,
+      "label": "Deflated Sharpe Ratio（N=651 项账本试验）",
+      "value": 0.600138,
       "tol": 0.0001,
       "unit": "x",
       "source": "trials",
+      "group": "audit"
+    },
+    {
+      "key": "n_trials",
+      "label": "试验账本合计（DSR 的 N）",
+      "value": 651,
+      "tol": 0,
+      "unit": "count",
+      "source": "ledger",
+      "group": "audit"
+    },
+    {
+      "key": "rc_p_zero",
+      "label": "Reality Check p 值（基准 = 0）",
+      "value": 0.091908,
+      "tol": 0.002,
+      "unit": "x",
+      "source": "overfit",
+      "group": "audit"
+    },
+    {
+      "key": "rc_p_pool",
+      "label": "Reality Check p 值（基准 = 同池等权）",
+      "value": 0.236763,
+      "tol": 0.002,
+      "unit": "x",
+      "source": "overfit",
+      "group": "audit"
+    },
+    {
+      "key": "spa_p_pool",
+      "label": "Hansen SPA consistent p（基准 = 同池等权）",
+      "value": 0.245754,
+      "tol": 0.002,
+      "unit": "x",
+      "source": "overfit",
+      "group": "audit"
+    },
+    {
+      "key": "rc_p_btc",
+      "label": "Reality Check p 值（基准 = BTC）",
+      "value": 0.689311,
+      "tol": 0.002,
+      "unit": "x",
+      "source": "overfit",
+      "group": "audit"
+    },
+    {
+      "key": "pbo",
+      "label": "PBO（CSCV, S=12, 924 组合）",
+      "value": 0.651515,
+      "tol": 0.0005,
+      "unit": "x",
+      "source": "overfit",
       "group": "audit"
     },
     {

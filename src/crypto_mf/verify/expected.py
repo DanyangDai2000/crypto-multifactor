@@ -39,6 +39,9 @@ SUMMARY_FILE = STAGE2 / "final" / "summary.csv"
 WF_FILE = ROOT / "artifacts" / "rigor" / "walkforward_summary.csv"
 NESTED_FILE = ROOT / "artifacts" / "dd_audit" / "wf2_summary.csv"
 TRIALS_FILE = ROOT / "artifacts" / "rigor" / "trials2.csv"
+LEDGER_FILE = ROOT / "artifacts" / "rigor" / "trials_ledger.csv"
+OVERFIT_FILE = ROOT / "artifacts" / "rigor" / "overfit" / "rc_spa.csv"
+PBO_FILE = ROOT / "artifacts" / "rigor" / "overfit" / "pbo.csv"
 BETA_FILE = ROOT / "artifacts" / "report_tables" / "beta_attr_summary.csv"
 REPORT_DIR = ROOT / "artifacts" / "verify"
 
@@ -119,6 +122,17 @@ def recompute_audit() -> Dict[str, float]:
         out["oos_sharpe_nested"] = float(s[key])
     if TRIALS_FILE.exists():
         out["dsr"] = float(pd.read_csv(TRIALS_FILE).iloc[0]["dsr"])
+    if LEDGER_FILE.exists():
+        led = pd.read_csv(LEDGER_FILE, encoding="utf-8-sig")
+        out["n_trials"] = float(led.loc[led["group"] == "合计", "count"].iloc[0])
+    if OVERFIT_FILE.exists():
+        rc = pd.read_csv(OVERFIT_FILE, encoding="utf-8-sig").set_index("benchmark")
+        out["rc_p_zero"] = float(rc.loc["zero", "rc_p"])
+        out["rc_p_pool"] = float(rc.loc["pool", "rc_p"])
+        out["spa_p_pool"] = float(rc.loc["pool", "spa_p_consistent"])
+        out["rc_p_btc"] = float(rc.loc["btc", "rc_p"])
+    if PBO_FILE.exists():
+        out["pbo"] = float(pd.read_csv(PBO_FILE, encoding="utf-8-sig").iloc[0]["pbo"])
     if BETA_FILE.exists():
         b = pd.read_csv(BETA_FILE, encoding="utf-8-sig").set_index("segment")
         out["gross_log_full"] = float(b.loc["全样本", "port_log"])

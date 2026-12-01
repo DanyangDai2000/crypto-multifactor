@@ -287,6 +287,33 @@
       "unit": "x",
       "source": "freedom",
       "group": "audit"
+    },
+    {
+      "key": "n_factor_blocks",
+      "label": "因子信息块数（日度 IC |r|>0.7 连通分量）",
+      "value": 14,
+      "tol": 0,
+      "unit": "count",
+      "source": "blocks",
+      "group": "audit"
+    },
+    {
+      "key": "largest_block_size",
+      "label": "最大信息块包含的因子数",
+      "value": 11,
+      "tol": 0,
+      "unit": "count",
+      "source": "blocks",
+      "group": "audit"
+    },
+    {
+      "key": "largest_block_ic",
+      "label": "最大信息块的平均 IC",
+      "value": 0.070295,
+      "tol": 1e-05,
+      "unit": "x",
+      "source": "blocks",
+      "group": "audit"
     }
   ]
 }

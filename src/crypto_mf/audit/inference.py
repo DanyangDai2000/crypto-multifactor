@@ -221,6 +221,7 @@ def capacity_orders() -> pd.DataFrame:
     delta = pos.diff()
     delta.iloc[0] = pos.iloc[0]
     rows = []
+    n_dropped = 0
     for t in pos.index:
         d = delta.loc[t]
         traded = d[d.abs() > 1e-9]
@@ -229,6 +230,9 @@ def capacity_orders() -> pd.DataFrame:
         for sym, dw in traded.items():
             adv = qv.at[t, sym]
             if not np.isfinite(adv) or adv <= 0:
+                # 成交当日 quote_volume 缺失/为 0，算不出参与率：
+                # 与交易账本的「成交笔数」相差的就是这一类，需在表里显式披露。
+                n_dropped += 1
                 continue
             rows.append({"date": t, "symbol": sym, "d_weight": float(dw),
                          "abs_d_weight": float(abs(dw)), "adv": float(adv)})
@@ -238,7 +242,8 @@ def capacity_orders() -> pd.DataFrame:
     for aum in (1e6, 5e6, 10e6, 50e6):
         p = tr["abs_d_weight"] * aum / tr["adv"]
         out_rows.append({
-            "aum_usd": aum, "n_orders": len(tr),
+            "aum_usd": aum, "n_orders": len(tr), "n_orders_total": len(tr) + n_dropped,
+            "n_dropped": n_dropped,
             "part_p50": float(p.quantile(0.50)), "part_p90": float(p.quantile(0.90)),
             "part_p99": float(p.quantile(0.99)), "part_max": float(p.max()),
             "share_gt_1pct": float((p > 0.01).mean()),

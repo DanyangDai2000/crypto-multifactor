@@ -46,6 +46,7 @@ BETA_FILE = ROOT / "artifacts" / "report_tables" / "beta_attr_summary.csv"
 FREEDOM_FILE = ROOT / "artifacts" / "rigor" / "design_freedom.csv"
 DSR_STRUCT_FILE = ROOT / "artifacts" / "rigor" / "dsr_struct.csv"
 OOS_CUT_FILE = ROOT / "artifacts" / "rigor" / "oos_cut.csv"
+BLOCKS_FILE = ROOT / "artifacts" / "report_tables" / "factor_blocks.csv"
 REPORT_DIR = ROOT / "artifacts" / "verify"
 
 PERIODS_PER_YEAR = 365
@@ -153,6 +154,12 @@ def recompute_audit() -> Dict[str, float]:
         out["oos_cut_oos_net"] = float(oc.loc[str(cfg.OOS_START), "segment_net_ret"])
         out["oos_cut_min_net"] = float(oc["segment_net_ret"].min())
         out["oos_cut_max_net"] = float(oc["segment_net_ret"].max())
+    if BLOCKS_FILE.exists():
+        fb = pd.read_csv(BLOCKS_FILE, encoding="utf-8-sig")
+        top = fb.loc[fb["size"].idxmax()]
+        out["n_factor_blocks"] = float(len(fb))
+        out["largest_block_size"] = float(top["size"])
+        out["largest_block_ic"] = float(top["mean_ic"])
     return out
 
 

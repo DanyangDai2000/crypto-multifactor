@@ -13,6 +13,7 @@ artifacts/report_tables/，正文只从这些文件抄数，避免手工复制�
   beta_attr_summary.csv  beta 归因（对数可加，与 log_attribution 的 gross_log 逐位闭合）
   neutralize.csv         2/4/5 控分层残差 IC 与 t，符号统一为「越大越好」口径
   bootstrap_block.csv    块长 10/21/42 的 95% 区间与重采样中为负的比例
+  factor_blocks.csv      日度 IC |r| > 0.7 的连通分量（信息块）与块均 IC
 
 依赖：neutralize / bootstrap 两项读的是 rigor 与 inference 的产物，
 因此本模块在 audit 链里排在 rigor / rigor2 之后。
@@ -307,9 +308,56 @@ def bootstrap_table() -> pd.DataFrame:
     return out
 
 
+# ------------------------------------------------------------------ 7. 因子信息块
+def factor_blocks(threshold: float = 0.7) -> pd.DataFrame:
+    """按日度 IC 序列 |r| > threshold 取连通分量，把 37 个因子塌缩成信息块。
+
+    为什么需要这张表：正文 3.2 用「14 个块」解释「28 个显著不等于 28 个 alpha」，
+    但这条结构此前只写在文字里，没有产物可核。块内平均 IC 会被重复计数，
+    因此先按相关性合并，再看每块的代表性强度。
+    """
+    ic = pd.read_csv(ARTIFACTS / "stage1_factor/factor_ic_timeseries.csv",
+                     index_col=0, parse_dates=True)
+    corr = ic.corr()
+    names = list(corr.columns)
+    parent = {n: n for n in names}
+
+    def find(x: str) -> str:
+        while parent[x] != x:
+            parent[x] = parent[parent[x]]
+            x = parent[x]
+        return x
+
+    for i, a in enumerate(names):
+        for b in names[i + 1:]:
+            if abs(corr.at[a, b]) > threshold:
+                ra, rb = find(a), find(b)
+                if ra != rb:
+                    parent[rb] = ra
+
+    groups: dict = {}
+    for n in names:
+        groups.setdefault(find(n), []).append(n)
+
+    fs = pd.read_csv(ARTIFACTS / "stage1_factor/factor_summary.csv").set_index("factor")["ic_mean"]
+    rows = []
+    for members in sorted(groups.values(), key=lambda g: (-len(g), sorted(g)[0])):
+        rows.append({
+            "block_id": len(rows) + 1,
+            "size": len(members),
+            "mean_ic": float(fs[members].mean()),
+            "factors": ";".join(members),
+        })
+    out = pd.DataFrame(rows)
+    out.to_csv(OUT / "factor_blocks.csv", index=False, encoding="utf-8-sig")
+    log(f"[7] factor_blocks.csv（|r|>{threshold} 连通分量：{len(out)} 块，"
+        f"最大 {int(out['size'].max())} 个，块均 IC {float(out['mean_ic'].iloc[0]):.4f}）")
+    return out
+
+
 def main() -> None:
     log("=" * 90)
-    log("报告数表补齐：HAC 明细 / 月度非重叠 / funding 频率 / 对数归因 / 中性化 / bootstrap")
+    log("报告数表补齐：HAC 明细 / 月度非重叠 / funding 频率 / 对数归因 / 中性化 / bootstrap / 信息块")
     log("=" * 90)
     nw_detail()
     ic_monthly()
@@ -318,6 +366,7 @@ def main() -> None:
     beta_attribution()
     neutralize_table()
     bootstrap_table()
+    factor_blocks()
     log("\n完成：" + str(OUT))
 
 

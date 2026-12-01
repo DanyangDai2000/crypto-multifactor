@@ -7,14 +7,15 @@ sys.path.insert(0, str(ROOT / "src"))
 
 """尽调审计链必须可被 run_stage 调度：模块可 import、都有 main()、无 sys.path hack。"""
 
-MODULES = ["sign_audit", "inference", "walkforward", "rigor", "ledger", "overfit",
-           "rigor2", "tables", "figures"]
+MODULES = ["sign_audit", "inference", "walkforward", "rigor", "ledger", "freedom",
+           "overfit", "rigor2", "tables", "figures"]
 
 # tables 的 neutralize / bootstrap 两张表读 rigor / rigor2 的产物，顺序不能颠倒；
-# ledger 与 overfit 读 rigor.walkforward 落盘的网格与收益矩阵，必须在 rigor 之后；
+# ledger 与 freedom 读 rigor.walkforward 落盘的网格与收益矩阵，必须在 rigor 之后；
+# freedom 的结构敏感性读 ledger 的合计，必须在 ledger 之后；
 # rigor2 的 DSR 读 rigor.trials 写出的 N_trials，必须在 ledger 之后。
-CHAIN = ["sign_audit", "inference", "walkforward", "rigor", "ledger", "overfit",
-         "rigor2", "tables", "figures"]
+CHAIN = ["sign_audit", "inference", "walkforward", "rigor", "ledger", "freedom",
+         "overfit", "rigor2", "tables", "figures"]
 
 
 def test_modules_importable():

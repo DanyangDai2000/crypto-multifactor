@@ -254,10 +254,13 @@ def trials(grid):
     s = pd.read_csv(ARTIFACTS / "stage2_portfolio" / "final" / "summary.csv").iloc[0]
     nav = pd.read_csv(ARTIFACTS / "stage2_portfolio" / "final" / "nav.csv",
                       index_col=0, parse_dates=True)["net_ret"]
-    sr = float(s["sharpe"])
+    sr_ann = float(s["sharpe"])
     n = len(nav)
-    skew, kurt = float(nav.skew()), float(nav.kurt())
+    skew = float(nav.skew())
+    kurt = float(nav.kurt()) + 3.0     # pandas kurt 是「超额」峰度，公式要非超额
     # Bailey & Lopez de Prado (2014)：expected max Sharpe under N trials
+    # 量纲必须统一：sr0 是「单期」Sharpe，故观测 SR 也要折成单期，否则 DSR 被抬到 1.0。
+    sr = sr_ann / math.sqrt(365)
     e = 0.5772156649
     z = (1 - e) * _norm_ppf(1 - 1 / total)
     sr0 = math.sqrt(1.0 / n) * z
@@ -266,10 +269,12 @@ def trials(grid):
     dsr = _norm_cdf(num / den) if den > 0 else np.nan
 
     row = {"n_factor_tests": n_factor_tests, "n_param_trials": n_param_trials,
-           "n_total": total, "sharpe_obs": sr, "sharpe_expected_max": sr0, "dsr": dsr, "n_days": n}
+           "n_total": total, "sharpe_obs": sr_ann, "sharpe_daily": sr,
+           "sharpe_expected_max_daily": sr0, "sharpe_expected_max_ann": sr0 * math.sqrt(365),
+           "dsr": dsr, "n_days": n}
     pd.DataFrame([row]).to_csv(OUT / "trials.csv", index=False)
-    print(f"  [7/7] 试验数 {total}（账本求和，旧口径 617），观测 Sharpe {sr:.3f}，"
-          f"N 次试验下的期望最大 {sr0:.3f}，DSR {dsr:.3f}")
+    print(f"  [7/7] 试验数 {total}（账本求和），观测年化 Sharpe {sr_ann:.3f}，"
+          f"N 次试验下期望最大单期 {sr0:.4f}（年化 {sr0 * math.sqrt(365):.3f}），DSR {dsr:.4f}")
 
 
 def _norm_cdf(x):

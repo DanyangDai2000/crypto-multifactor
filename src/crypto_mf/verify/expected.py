@@ -43,6 +43,9 @@ LEDGER_FILE = ROOT / "artifacts" / "rigor" / "trials_ledger.csv"
 OVERFIT_FILE = ROOT / "artifacts" / "rigor" / "overfit" / "rc_spa.csv"
 PBO_FILE = ROOT / "artifacts" / "rigor" / "overfit" / "pbo.csv"
 BETA_FILE = ROOT / "artifacts" / "report_tables" / "beta_attr_summary.csv"
+FREEDOM_FILE = ROOT / "artifacts" / "rigor" / "design_freedom.csv"
+DSR_STRUCT_FILE = ROOT / "artifacts" / "rigor" / "dsr_struct.csv"
+OOS_CUT_FILE = ROOT / "artifacts" / "rigor" / "oos_cut.csv"
 REPORT_DIR = ROOT / "artifacts" / "verify"
 
 PERIODS_PER_YEAR = 365
@@ -138,6 +141,18 @@ def recompute_audit() -> Dict[str, float]:
         out["gross_log_full"] = float(b.loc["全样本", "port_log"])
         out["beta_share_full"] = float(b.loc["全样本", "beta_share"])
         out["beta_share_oos"] = float(b.loc["后段诊断期", "beta_share"])
+    if FREEDOM_FILE.exists():
+        fr = pd.read_csv(FREEDOM_FILE, encoding="utf-8-sig")
+        out["n_design_choices"] = float(len(fr))
+        out["n_choices_not_in_dsr"] = float((fr["in_dsr"] == "否").sum())
+    if DSR_STRUCT_FILE.exists():
+        ds = pd.read_csv(DSR_STRUCT_FILE, encoding="utf-8-sig").set_index("k_structural_choices")
+        out["dsr_at_k8"] = float(ds.loc[8, "dsr"])
+    if OOS_CUT_FILE.exists():
+        oc = pd.read_csv(OOS_CUT_FILE, encoding="utf-8-sig").set_index("oos_start")
+        out["oos_cut_oos_net"] = float(oc.loc[str(cfg.OOS_START), "segment_net_ret"])
+        out["oos_cut_min_net"] = float(oc["segment_net_ret"].min())
+        out["oos_cut_max_net"] = float(oc["segment_net_ret"].max())
     return out
 
 

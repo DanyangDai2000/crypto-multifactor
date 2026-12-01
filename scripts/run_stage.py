@@ -98,13 +98,15 @@ def audit() -> None:
     """尽调审计链：报告第 2/3/6 章的支撑证据（不进默认 pipeline）。
 
     顺序有依赖：ledger 与 overfit 读 rigor.walkforward 落盘的网格/收益矩阵，
-    故排在 rigor 之后；rigor2 的 DSR 读 rigor.trials 写出的 N_trials，故排在更后；
+    故排在 rigor 之后；freedom 读 ledger 的合计与 summary/nav，紧跟 ledger；
+    rigor2 的 DSR 读 rigor.trials 写出的 N_trials，故排在更后；
     tables 汇总的 neutralize / bootstrap 两项读 rigor 与 inference 的产物；
     figures 只读最终 nav，放最后。
     """
-    from crypto_mf.audit import (figures, inference, ledger, overfit, rigor, rigor2,
-                                 sign_audit, tables, walkforward)
-    for m in (sign_audit, inference, walkforward, rigor, ledger, overfit, rigor2, tables, figures):
+    from crypto_mf.audit import (figures, freedom, inference, ledger, overfit, rigor,
+                                 rigor2, sign_audit, tables, walkforward)
+    for m in (sign_audit, inference, walkforward, rigor, ledger, freedom, overfit, rigor2,
+              tables, figures):
         _call(m.main)
 
 

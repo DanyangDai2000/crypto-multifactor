@@ -1,0 +1,15 @@
+﻿input,definition,value,unit
+N,试验次数（来自 trials_ledger 合计）,651.0,count
+T,日收益样本长度,2236.0,days
+ann_factor,年化因子 sqrt(365)，crypto 全年交易,365.0,x
+SR_ann,观测年化 Sharpe（定型配置）,0.6088217029172199,x
+SR_period,观测单期 Sharpe = SR_ann / sqrt(365),0.0318671843898985,x
+skew,日收益偏度,-0.30951686326927424,x
+excess_kurt,日收益超额峰度,5.905023288450492,x
+E[max SR] daily,N 次试验下期望最大单期 Sharpe,0.026468927990039727,x
+E[max SR] ann,同上，年化,0.505688159208614,x
+DSR num,(SR − E[max]) × sqrt(T−1),0.2552068176489556,x
+DSR den,sqrt(1 − γ3·SR + (γ4−1)/4·SR²),1.0059176672117351,x
+DSR,Φ(num / den),0.6001384472677994,prob
+Bonferroni t_crit,α=0.05 双侧、N 次试验,3.9541571561380633,x
+Bonferroni SR_ann,该门槛对应的最小年化 Sharpe,1.5975867824831194,x

@@ -1,0 +1,38 @@
+factor,group,category,direction,definition
+ret_1d,base,momentum,-1,close_t / close_t-1 - 1
+ret_3d,base,momentum,-1,close_t / close_t-3 - 1
+ret_7d,base,momentum,-1,close_t / close_t-7 - 1
+ret_14d,base,momentum,-1,close_t / close_t-14 - 1
+ret_30d,base,momentum,-1,close_t / close_t-30 - 1
+vol_14d,base,volatility,-1,日收益 14 日标准差
+vol_30d,base,volatility,-1,日收益 30 日标准差
+downside_vol_30d,base,volatility,-1,负收益半方差开根（30D）
+parkinson_30d,base,volatility,-1,sqrt(mean(ln(H/L)^2) / (4·ln2))，30D
+parkinson_60d,base,volatility,-1,sqrt(mean(ln(H/L)^2) / (4·ln2))，60D
+volume_7d,base,liquidity,-1,成交量 7 日均值
+volume_30d,base,liquidity,-1,成交量 30 日均值
+quote_volume_7d,base,liquidity,1,成交额 7 日均值
+quote_volume_30d,base,liquidity,1,成交额 30 日均值
+amihud_30d,base,liquidity,-1,mean(|ret| / quote_volume)，30D
+amihud_60d,base,liquidity,-1,mean(|ret| / quote_volume)，60D
+funding_sum_1d,base,funding,1,当日 funding 汇总
+funding_sum_3d,base,funding,1,funding 3 日累计
+funding_sum_7d,base,funding,1,funding 7 日累计
+funding_change,base,funding,1,funding 日环比差分
+funding_z_30d,base,funding,1,funding 30 日横截面 z-score
+resid_ret_1d,extension,residual,0,剔除 BTC beta 的残差收益 1 日累计
+resid_ret_3d,extension,residual,0,同上 3 日
+resid_ret_7d,extension,residual,0,同上 7 日
+resid_ret_14d,extension,residual,0,同上 14 日
+resid_ret_30d,extension,residual,0,同上 30 日
+risk_ret_7d,extension,risk_adj,0,ret_7d / vol_30d
+risk_ret_14d,extension,risk_adj,0,ret_14d / vol_30d
+risk_ret_30d,extension,risk_adj,0,ret_30d / vol_60d
+vol_change_7_30,extension,vol_change,0,vol_7d / vol_30d
+vol_change_14_60,extension,vol_change,0,vol_14d / vol_60d
+down_up_30d,extension,tail,0,downside_vol_30d / upside_vol_30d
+tail_count_30d,extension,tail,0,过去 30 日 |ret| > 20% 的天数
+vol_ratio_7_30,extension,volume_ratio,0,volume_7d / volume_30d
+qv_ratio_7_30,extension,volume_ratio,0,quote_volume_7d / quote_volume_30d
+fund_ret_7d,extension,crowding,0,funding_z_30d × ret_7d
+age_days,extension,lifecycle,0,上市至今天数（K 线首日替代 onboard_date）

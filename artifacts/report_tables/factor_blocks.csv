@@ -1,0 +1,15 @@
+﻿block_id,size,mean_ic,factors
+1,11,0.07029468867264571,vol_14d;vol_30d;downside_vol_30d;parkinson_30d;parkinson_60d;quote_volume_7d;quote_volume_30d;amihud_30d;amihud_60d;tail_count_30d;age_days
+2,4,0.025887188303743675,ret_30d;resid_ret_30d;risk_ret_30d;down_up_30d
+3,3,-0.007123499320445766,funding_sum_1d;funding_sum_3d;funding_sum_7d
+4,3,0.017447430783487233,ret_14d;resid_ret_14d;risk_ret_14d
+5,3,0.027664696725051837,ret_7d;resid_ret_7d;risk_ret_7d
+6,2,0.0039561059105123,vol_ratio_7_30;qv_ratio_7_30
+7,2,0.0247844685366965,ret_1d;resid_ret_1d
+8,2,0.0343988507538845,ret_3d;resid_ret_3d
+9,2,0.0537147181834469,volume_7d;volume_30d
+10,1,0.0061713638666577,fund_ret_7d
+11,1,-0.0093666963985539,funding_change
+12,1,-0.0029980544589351,funding_z_30d
+13,1,0.0035145557155599,vol_change_14_60
+14,1,0.0017517995346207,vol_change_7_30

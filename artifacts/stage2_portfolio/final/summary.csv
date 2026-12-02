@@ -1,0 +1,2 @@
+config,start,end,n_days,nav_end,total_ret,ann_ret,sharpe,max_dd,turnover_oneside,total_cost,total_funding,btc_total_ret,n_trades,n_trade_days,avg_trades_per_rebalance,n_symbols_traded,avg_holdings
+"lambda=1.0, freq=3D, buffer=2.0, no_cap",2020-09-02,2026-10-31,2236,2.9001285653896587,1.9001285653896587,0.18982758246128117,0.6088217029172199,-0.8196776753131435,0.007215265354800238,0.02904,-0.4479390060555551,5.802041948028272,330,121,2.727272727272727,58,9.874776386404294

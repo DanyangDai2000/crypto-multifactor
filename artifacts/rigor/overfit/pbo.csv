@@ -1,0 +1,2 @@
+﻿S,n_combos,T,N,pbo,mean_is_sharpe,mean_oos_sharpe,median_oos_rank_pct,is_best_oos_sharpe_p25,is_best_oos_sharpe_median,is_best_oos_sharpe_p75,prob_oos_sharpe_negative,deg_rate
+12,924,2236,48,0.6515151515151515,0.664559457114386,0.5101228313162585,0.3673469387755102,0.1862692407934877,0.5041575039399979,0.843783682025121,0.1406926406926407,0.5692640692640693

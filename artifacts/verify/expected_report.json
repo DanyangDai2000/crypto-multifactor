@@ -1,0 +1,350 @@
+{
+  "label": "定型配置主链（λ=1 / 3D / buffer=2.0 / no cap；full 口径）",
+  "n_pass": 42,
+  "n_total": 42,
+  "with_audit": true,
+  "rows": [
+    {
+      "key": "nav_end",
+      "label": "期末净值",
+      "expect": 2.900129,
+      "actual": 2.9001285653896587,
+      "tol": 1e-05,
+      "unit": "x",
+      "ok": true
+    },
+    {
+      "key": "total_ret",
+      "label": "全样本总收益",
+      "expect": 1.900129,
+      "actual": 1.9001285653896587,
+      "tol": 1e-05,
+      "unit": "pct",
+      "ok": true
+    },
+    {
+      "key": "ann_ret",
+      "label": "年化收益（365 日几何）",
+      "expect": 0.189828,
+      "actual": 0.18982758246128117,
+      "tol": 1e-05,
+      "unit": "pct",
+      "ok": true
+    },
+    {
+      "key": "ann_vol",
+      "label": "年化波动（日收益 std × √365，ddof=1）",
+      "expect": 0.7351,
+      "actual": 0.7351004176799858,
+      "tol": 1e-05,
+      "unit": "pct",
+      "ok": true
+    },
+    {
+      "key": "sharpe",
+      "label": "年化 Sharpe",
+      "expect": 0.608822,
+      "actual": 0.60882170291722,
+      "tol": 1e-05,
+      "unit": "x",
+      "ok": true
+    },
+    {
+      "key": "max_dd",
+      "label": "最大回撤",
+      "expect": -0.819678,
+      "actual": -0.8196776753131435,
+      "tol": 1e-05,
+      "unit": "pct",
+      "ok": true
+    },
+    {
+      "key": "turnover_oneside",
+      "label": "日均单边换手",
+      "expect": 0.007215,
+      "actual": 0.007215265354800238,
+      "tol": 1e-06,
+      "unit": "pct",
+      "ok": true
+    },
+    {
+      "key": "total_cost",
+      "label": "累计交易成本（净值占比）",
+      "expect": 0.02904,
+      "actual": 0.029039999999999698,
+      "tol": 1e-06,
+      "unit": "pct",
+      "ok": true
+    },
+    {
+      "key": "total_funding",
+      "label": "累计 funding 现金流（净值占比）",
+      "expect": -0.447939,
+      "actual": -0.4479390060555246,
+      "tol": 1e-06,
+      "unit": "pct",
+      "ok": true
+    },
+    {
+      "key": "n_trades",
+      "label": "成交笔数",
+      "expect": 330.0,
+      "actual": 330.0,
+      "tol": 0.0,
+      "unit": "count",
+      "ok": true
+    },
+    {
+      "key": "n_trade_days",
+      "label": "实际动仓日数",
+      "expect": 121.0,
+      "actual": 121.0,
+      "tol": 0.0,
+      "unit": "count",
+      "ok": true
+    },
+    {
+      "key": "avg_holdings",
+      "label": "平均持仓币数",
+      "expect": 9.874776,
+      "actual": 9.874776386404294,
+      "tol": 0.0001,
+      "unit": "count",
+      "ok": true
+    },
+    {
+      "key": "n_symbols_traded",
+      "label": "全样本涉及币种数",
+      "expect": 58.0,
+      "actual": 58.0,
+      "tol": 0.0,
+      "unit": "count",
+      "ok": true
+    },
+    {
+      "key": "oos_ret",
+      "label": "后段诊断期收益（2024-12-31 基期）",
+      "expect": -0.44336,
+      "actual": -0.44336001185070184,
+      "tol": 1e-05,
+      "unit": "pct",
+      "ok": true
+    },
+    {
+      "key": "oos_sharpe",
+      "label": "诊断期 Sharpe（669 日，365 年化）",
+      "expect": -0.256952,
+      "actual": -0.2569520783730544,
+      "tol": 1e-05,
+      "unit": "x",
+      "ok": true
+    },
+    {
+      "key": "oos_dd",
+      "label": "诊断期最大回撤（段内净值）",
+      "expect": -0.634764,
+      "actual": -0.6347636310755476,
+      "tol": 1e-05,
+      "unit": "pct",
+      "ok": true
+    },
+    {
+      "key": "oos_sharpe_wf",
+      "label": "48 组 walk-forward OOS Sharpe（丢首日口径）",
+      "expect": 0.356525,
+      "actual": 0.3565245573947498,
+      "tol": 0.0001,
+      "unit": "x",
+      "ok": true
+    },
+    {
+      "key": "oos_sharpe_nested",
+      "label": "嵌套 walk-forward OOS Sharpe（丢首日口径）",
+      "expect": 0.330513,
+      "actual": 0.3305128098736801,
+      "tol": 0.0001,
+      "unit": "x",
+      "ok": true
+    },
+    {
+      "key": "dsr",
+      "label": "Deflated Sharpe Ratio（N=651 项账本试验）",
+      "expect": 0.600138,
+      "actual": 0.6001384472677994,
+      "tol": 0.0001,
+      "unit": "x",
+      "ok": true
+    },
+    {
+      "key": "n_trials",
+      "label": "试验账本合计（DSR 的 N）",
+      "expect": 651.0,
+      "actual": 651.0,
+      "tol": 0.0,
+      "unit": "count",
+      "ok": true
+    },
+    {
+      "key": "rc_p_zero",
+      "label": "Reality Check p 值（基准 = 0）",
+      "expect": 0.091908,
+      "actual": 0.0919080919080919,
+      "tol": 0.002,
+      "unit": "x",
+      "ok": true
+    },
+    {
+      "key": "rc_p_pool",
+      "label": "Reality Check p 值（基准 = 同池等权）",
+      "expect": 0.236763,
+      "actual": 0.2367632367632367,
+      "tol": 0.002,
+      "unit": "x",
+      "ok": true
+    },
+    {
+      "key": "spa_p_pool",
+      "label": "Hansen SPA consistent p（基准 = 同池等权）",
+      "expect": 0.245754,
+      "actual": 0.2457542457542457,
+      "tol": 0.002,
+      "unit": "x",
+      "ok": true
+    },
+    {
+      "key": "rc_p_btc",
+      "label": "Reality Check p 值（基准 = BTC）",
+      "expect": 0.689311,
+      "actual": 0.6893106893106893,
+      "tol": 0.002,
+      "unit": "x",
+      "ok": true
+    },
+    {
+      "key": "pbo",
+      "label": "PBO（CSCV, S=12, 924 组合）",
+      "expect": 0.651515,
+      "actual": 0.6515151515151515,
+      "tol": 0.0005,
+      "unit": "x",
+      "ok": true
+    },
+    {
+      "key": "gross_log_full",
+      "label": "全样本毛收益（对数逐日累加，4.5 与 6.5 共用）",
+      "expect": 1.532116,
+      "actual": 1.532116307575092,
+      "tol": 1e-05,
+      "unit": "x",
+      "ok": true
+    },
+    {
+      "key": "beta_share_full",
+      "label": "全样本 beta 占毛对数收益比例",
+      "expect": 0.561244,
+      "actual": 0.5612440512329109,
+      "tol": 0.0001,
+      "unit": "pct",
+      "ok": true
+    },
+    {
+      "key": "beta_share_oos",
+      "label": "后段诊断期 beta 占毛对数收益比例",
+      "expect": 0.77775,
+      "actual": 0.7777498691472018,
+      "tol": 0.0001,
+      "unit": "pct",
+      "ok": true
+    },
+    {
+      "key": "n_design_choices",
+      "label": "设计自由度台账：结构选择条数",
+      "expect": 20.0,
+      "actual": 20.0,
+      "tol": 0.0,
+      "unit": "count",
+      "ok": true
+    },
+    {
+      "key": "n_choices_not_in_dsr",
+      "label": "其中未进 DSR 计数的条数",
+      "expect": 14.0,
+      "actual": 14.0,
+      "tol": 0.0,
+      "unit": "count",
+      "ok": true
+    },
+    {
+      "key": "dsr_at_k8",
+      "label": "若 8 个结构选择各为 2 选 1，DSR（N×256）",
+      "expect": 0.366256,
+      "actual": 0.36625560640883,
+      "tol": 0.0005,
+      "unit": "x",
+      "ok": true
+    },
+    {
+      "key": "oos_cut_oos_net",
+      "label": "诊断期切线（cfg.OOS_START）段内净收益",
+      "expect": -0.44336,
+      "actual": -0.4433600118507018,
+      "tol": 0.0001,
+      "unit": "x",
+      "ok": true
+    },
+    {
+      "key": "oos_cut_min_net",
+      "label": "切线 5 档中最差段内净收益",
+      "expect": -0.44336,
+      "actual": -0.4433600118507018,
+      "tol": 0.0001,
+      "unit": "x",
+      "ok": true
+    },
+    {
+      "key": "oos_cut_max_net",
+      "label": "切线 5 档中最好段内净收益",
+      "expect": -0.111193,
+      "actual": -0.1111933983779052,
+      "tol": 0.0001,
+      "unit": "x",
+      "ok": true
+    },
+    {
+      "key": "oos_cut_primary_net",
+      "label": "后段主口径净收益（2024-07 起 853 天，最早一档切线）",
+      "expect": -0.127723,
+      "actual": -0.127723422275769,
+      "tol": 1e-05,
+      "unit": "x",
+      "ok": true
+    },
+    {
+      "key": "n_factor_blocks",
+      "label": "因子信息块数（日度 IC |r|>0.7 连通分量）",
+      "expect": 14.0,
+      "actual": 14.0,
+      "tol": 0.0,
+      "unit": "count",
+      "ok": true
+    },
+    {
+      "key": "largest_block_size",
+      "label": "最大信息块包含的因子数",
+      "expect": 11.0,
+      "actual": 11.0,
+      "tol": 0.0,
+      "unit": "count",
+      "ok": true
+    },
+    {
+      "key": "largest_block_ic",
+      "label": "最大信息块的平均 IC",
+      "expect": 0.070295,
+      "actual": 0.0702946886726457,
+      "tol": 1e-05,
+      "unit": "x",
+      "ok": true
+    }
+  ]
+}

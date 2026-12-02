@@ -1,0 +1,42 @@
+﻿factor,stage,econ_direction,align_sign,weight_in_score,net_sign,note
+parkinson_30d,alpha（第4章 score）,越低越好,-1.0,1.0,-1.0,raw z 取负后再乘权重
+vol_30d,alpha（第4章 score）,越低越好,-1.0,1.0,-1.0,raw z 取负后再乘权重
+tail_count_30d,alpha（第4章 score）,越低越好,-1.0,0.5,-0.5,raw z 取负后再乘权重
+funding_sum_30d,penalty（第4章 score）,越高越贵（成本项）,1.0,-1.0,-1.0,不减负号，直接乘 -λ；λ=1
+ret_1d,research（第3章 IC）,越低越好,-1.0,,-1.0,IC 已对齐：正 IC = 信号越强、未来收益越高
+ret_3d,research（第3章 IC）,越低越好,-1.0,,-1.0,IC 已对齐：正 IC = 信号越强、未来收益越高
+ret_7d,research（第3章 IC）,越低越好,-1.0,,-1.0,IC 已对齐：正 IC = 信号越强、未来收益越高
+ret_14d,research（第3章 IC）,越低越好,-1.0,,-1.0,IC 已对齐：正 IC = 信号越强、未来收益越高
+ret_30d,research（第3章 IC）,越低越好,-1.0,,-1.0,IC 已对齐：正 IC = 信号越强、未来收益越高
+vol_14d,research（第3章 IC）,越低越好,-1.0,,-1.0,IC 已对齐：正 IC = 信号越强、未来收益越高
+vol_30d,research（第3章 IC）,越低越好,-1.0,,-1.0,IC 已对齐：正 IC = 信号越强、未来收益越高
+downside_vol_30d,research（第3章 IC）,越低越好,-1.0,,-1.0,IC 已对齐：正 IC = 信号越强、未来收益越高
+parkinson_30d,research（第3章 IC）,越低越好,-1.0,,-1.0,IC 已对齐：正 IC = 信号越强、未来收益越高
+parkinson_60d,research（第3章 IC）,越低越好,-1.0,,-1.0,IC 已对齐：正 IC = 信号越强、未来收益越高
+volume_7d,research（第3章 IC）,越低越好,-1.0,,-1.0,IC 已对齐：正 IC = 信号越强、未来收益越高
+volume_30d,research（第3章 IC）,越低越好,-1.0,,-1.0,IC 已对齐：正 IC = 信号越强、未来收益越高
+quote_volume_7d,research（第3章 IC）,越高越好,1.0,,1.0,IC 已对齐：正 IC = 信号越强、未来收益越高
+quote_volume_30d,research（第3章 IC）,越高越好,1.0,,1.0,IC 已对齐：正 IC = 信号越强、未来收益越高
+amihud_30d,research（第3章 IC）,越低越好,-1.0,,-1.0,IC 已对齐：正 IC = 信号越强、未来收益越高
+amihud_60d,research（第3章 IC）,越低越好,-1.0,,-1.0,IC 已对齐：正 IC = 信号越强、未来收益越高
+funding_sum_1d,research（第3章 IC）,越高越好,1.0,,1.0,IC 已对齐：正 IC = 信号越强、未来收益越高
+funding_sum_3d,research（第3章 IC）,越高越好,1.0,,1.0,IC 已对齐：正 IC = 信号越强、未来收益越高
+funding_sum_7d,research（第3章 IC）,越高越好,1.0,,1.0,IC 已对齐：正 IC = 信号越强、未来收益越高
+funding_change,research（第3章 IC）,越高越好,1.0,,1.0,IC 已对齐：正 IC = 信号越强、未来收益越高
+funding_z_30d,research（第3章 IC）,越高越好,1.0,,1.0,IC 已对齐：正 IC = 信号越强、未来收益越高
+resid_ret_1d,research（第3章 IC）,按全样本 IC 符号对齐,,,,原始符号见 A.4；对齐符号在 factor_summary.csv 的 align_sign 列
+resid_ret_3d,research（第3章 IC）,按全样本 IC 符号对齐,,,,原始符号见 A.4；对齐符号在 factor_summary.csv 的 align_sign 列
+resid_ret_7d,research（第3章 IC）,按全样本 IC 符号对齐,,,,原始符号见 A.4；对齐符号在 factor_summary.csv 的 align_sign 列
+resid_ret_14d,research（第3章 IC）,按全样本 IC 符号对齐,,,,原始符号见 A.4；对齐符号在 factor_summary.csv 的 align_sign 列
+resid_ret_30d,research（第3章 IC）,按全样本 IC 符号对齐,,,,原始符号见 A.4；对齐符号在 factor_summary.csv 的 align_sign 列
+risk_ret_7d,research（第3章 IC）,按全样本 IC 符号对齐,,,,原始符号见 A.4；对齐符号在 factor_summary.csv 的 align_sign 列
+risk_ret_14d,research（第3章 IC）,按全样本 IC 符号对齐,,,,原始符号见 A.4；对齐符号在 factor_summary.csv 的 align_sign 列
+risk_ret_30d,research（第3章 IC）,按全样本 IC 符号对齐,,,,原始符号见 A.4；对齐符号在 factor_summary.csv 的 align_sign 列
+vol_change_7_30,research（第3章 IC）,按全样本 IC 符号对齐,,,,原始符号见 A.4；对齐符号在 factor_summary.csv 的 align_sign 列
+vol_change_14_60,research（第3章 IC）,按全样本 IC 符号对齐,,,,原始符号见 A.4；对齐符号在 factor_summary.csv 的 align_sign 列
+down_up_30d,research（第3章 IC）,按全样本 IC 符号对齐,,,,原始符号见 A.4；对齐符号在 factor_summary.csv 的 align_sign 列
+tail_count_30d,research（第3章 IC）,按全样本 IC 符号对齐,,,,原始符号见 A.4；对齐符号在 factor_summary.csv 的 align_sign 列
+vol_ratio_7_30,research（第3章 IC）,按全样本 IC 符号对齐,,,,原始符号见 A.4；对齐符号在 factor_summary.csv 的 align_sign 列
+qv_ratio_7_30,research（第3章 IC）,按全样本 IC 符号对齐,,,,原始符号见 A.4；对齐符号在 factor_summary.csv 的 align_sign 列
+fund_ret_7d,research（第3章 IC）,按全样本 IC 符号对齐,,,,原始符号见 A.4；对齐符号在 factor_summary.csv 的 align_sign 列
+age_days,research（第3章 IC）,按全样本 IC 符号对齐,,,,原始符号见 A.4；对齐符号在 factor_summary.csv 的 align_sign 列

@@ -1,0 +1,2 @@
+﻿oos_from,oos_to,n_days,nav_end,sharpe,sharpe_drop_first,max_dd,n_segments,distinct_picks,most_common_pick,most_common_share
+2022-09-01,2026-10-31,1522,1.104028200047471,0.33792279046517126,0.3305128098736801,-0.6576738038027286,9,3,tw0.5_l1.0_f3_b2.5,0.4444444444444444

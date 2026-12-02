@@ -1,0 +1,2 @@
+n_factor_tests,n_param_trials,n_total,sharpe_obs,sharpe_daily,sharpe_expected_max_daily,sharpe_expected_max_ann,dsr,n_days
+481,170,651,0.6088217029172199,0.0318671843898985,0.026468927990039727,0.505688159208614,0.6001384472677994,2236

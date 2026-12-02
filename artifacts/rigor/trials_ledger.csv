@@ -1,0 +1,8 @@
+﻿group,item,count,basis,source,note
+因子单因子检验,37 因子 × 13 项检测,481,enumerated,"src/crypto_mf/factors/research.py + audit/{rigor,rigor2,tables}.py",13 项检测清单见 ledger.FACTOR_CHECKS，逐项在代码中实现
+参数网格,λ × freq × buffer 全组合（4×3×4）,48,file_rows,artifacts/rigor/walkforward_grid.csv,RC/SPA/PBO 的候选矩阵即此 48 组
+敏感性扫描,单维扰动 / 池依赖 / 起点扰动 / 持仓宽度,33,file_rows,artifacts/stage2_portfolio/sensitivity/grid.csv,扣除「基准」1 行
+实盘化模块,现金仓位 / DD 阶梯 / 波动预算 / 硬过滤 / funding 约束,24,file_rows,artifacts/tradable/variants.csv,
+beta 管理,分宽度 / 对冲网格 / 无杠杆 / 分状态 / 加权 / 宽度规则 / 候选,49,file_rows,"artifacts/beta_management/s{1,2,3,4,6,7,8}_*.csv",s5 分年表与 s9 归因表不计入（非独立试验）
+风控方案,波动目标 / 趋势 / 回撤停机 / 叠加,16,file_rows,artifacts/stage3_risk/summary.csv,扣除「无风控（满仓）」1 行
+合计,用于 DSR 的 N_trials,651,sum,本表各行求和,旧口径 617 为事后粗估；未计入嵌套 WF 的 108 次分段选参（复用同一批 48 组候选）与 PBO 的 924 个组合（非独立试验）

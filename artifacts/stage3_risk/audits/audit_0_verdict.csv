@@ -1,0 +1,9 @@
+check,pass,detail
+1 同平均仓位对照,True,19/24 通过，最大 ΔSharpe +0.34
+2 walk-forward 选参,True,WF Sharpe 0.46（同区间满仓 0.15），参数一致性 60%
+3 参数邻域稳定,False,MA 邻域 ΔSharpe 极差 0.20，全档为正 False
+4 封存期单独评估,True,8/23 方案封存期 ΔSharpe > 0.05
+5 触发次数,True,17/24 方案触发 ≥3 次
+6 复位统计,True,15/24 方案复位合格
+7 成本扰动,True,成本×2 最大 ΔSharpe +0.30
+8 命中率,False,0/5 方案月度命中 ≥55%

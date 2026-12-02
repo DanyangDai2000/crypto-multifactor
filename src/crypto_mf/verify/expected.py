@@ -93,6 +93,7 @@ def recompute_chain() -> Dict[str, float]:
     years = len(nav) / PERIODS_PER_YEAR
     out["ann_ret"] = float(nav.iloc[-1] ** (1.0 / years) - 1.0)
     sd = net.std(ddof=1)
+    out["ann_vol"] = float(sd * np.sqrt(PERIODS_PER_YEAR))
     out["sharpe"] = float(net.mean() / sd * np.sqrt(PERIODS_PER_YEAR))
     out["max_dd"] = float((nav / nav.cummax() - 1.0).min())
     out["turnover_oneside"] = float(nav_df["turnover_2side"].mean() / 2.0)
@@ -102,6 +103,12 @@ def recompute_chain() -> Dict[str, float]:
     # 诊断期基期必须是封存期起点之前最后一个交易日——否则会漏掉 2025 首个交易日
     base = nav.index[nav.index < pd.Timestamp(cfg.OOS_START)][-1]
     out["oos_ret"] = float(nav.iloc[-1] / nav.loc[base] - 1.0)
+
+    # 诊断期 Sharpe / 回撤：只用段内 669 个交易日，与 periods/oos.csv 同源
+    oos_net = net[net.index >= pd.Timestamp(cfg.OOS_START)]
+    oos_nav = nav[nav.index >= pd.Timestamp(cfg.OOS_START)]
+    out["oos_sharpe"] = float(oos_net.mean() / oos_net.std(ddof=1) * np.sqrt(PERIODS_PER_YEAR))
+    out["oos_dd"] = float((oos_nav / oos_nav.cummax() - 1.0).min())
 
     s = pd.read_csv(SUMMARY_FILE).iloc[0]
     for k in ("n_trades", "n_trade_days", "avg_holdings", "n_symbols_traded"):
@@ -154,6 +161,8 @@ def recompute_audit() -> Dict[str, float]:
         out["oos_cut_oos_net"] = float(oc.loc[str(cfg.OOS_START), "segment_net_ret"])
         out["oos_cut_min_net"] = float(oc["segment_net_ret"].min())
         out["oos_cut_max_net"] = float(oc["segment_net_ret"].max())
+        # 最早一档 = 文本主口径（2024-07 起，不切峰值、最长诊断段）
+        out["oos_cut_primary_net"] = float(oc["segment_net_ret"].iloc[0])
     if BLOCKS_FILE.exists():
         fb = pd.read_csv(BLOCKS_FILE, encoding="utf-8-sig")
         top = fb.loc[fb["size"].idxmax()]

@@ -37,6 +37,15 @@
       "group": "chain"
     },
     {
+      "key": "ann_vol",
+      "label": "年化波动（日收益 std × √365，ddof=1）",
+      "value": 0.7351,
+      "tol": 1e-05,
+      "unit": "pct",
+      "source": "nav",
+      "group": "chain"
+    },
+    {
       "key": "sharpe",
       "label": "年化 Sharpe",
       "value": 0.608822,
@@ -121,6 +130,24 @@
       "key": "oos_ret",
       "label": "后段诊断期收益（2024-12-31 基期）",
       "value": -0.44336,
+      "tol": 1e-05,
+      "unit": "pct",
+      "source": "nav",
+      "group": "chain"
+    },
+    {
+      "key": "oos_sharpe",
+      "label": "诊断期 Sharpe（669 日，365 年化）",
+      "value": -0.256952,
+      "tol": 1e-05,
+      "unit": "x",
+      "source": "nav",
+      "group": "chain"
+    },
+    {
+      "key": "oos_dd",
+      "label": "诊断期最大回撤（段内净值）",
+      "value": -0.634764,
       "tol": 1e-05,
       "unit": "pct",
       "source": "nav",
@@ -284,6 +311,15 @@
       "label": "切线 5 档中最好段内净收益",
       "value": -0.111193,
       "tol": 0.0001,
+      "unit": "x",
+      "source": "freedom",
+      "group": "audit"
+    },
+    {
+      "key": "oos_cut_primary_net",
+      "label": "后段主口径净收益（2024-07 起 853 天，最早一档切线）",
+      "value": -0.127723,
+      "tol": 1e-05,
       "unit": "x",
       "source": "freedom",
       "group": "audit"

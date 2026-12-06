@@ -12,6 +12,8 @@ venv/
 data/raw/
 data/interim/
 data/processed/
+# 前向评估用的新数据：与冻结快照分开存，不入库
+data/forward/
 
 # 实验输出：**纳入版本**。README 声称每个数字可回溯到 artifacts，
 # 不跟踪就等于虚报，因此这里不做忽略。

@@ -1,0 +1,2 @@
+﻿frozen_at,data_cut,eval_from,eval_to,n_days,net_ret,sharpe_ann,max_dd,turnover_oneside_daily,cost_sum,funding_sum,btc_ret,pool_equal_weight_ret,n_positions_last_day,conclusion_allowed
+2026-12-06,2026-10-31,2026-11-01,2026-11-30,30,-0.2012013560448257,-6.187459972778252,-0.23943385945137596,0.0,0.0,-0.0002441180000000002,-0.231363499160245,-0.2607529134504041,10,False

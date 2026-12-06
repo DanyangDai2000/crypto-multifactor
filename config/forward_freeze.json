@@ -1,0 +1,44 @@
+{
+  "frozen_at": "2026-12-06",
+  "frozen_by": "戴丹阳",
+  "purpose": "冻结规则，用冻结之后新产生的数据做前向观测。不是样本外测试。",
+  "strategy_yaml_sha12": "5463987ef2b8",
+  "data_cut": "2026-10-31",
+  "expected_nav_at_cut": 2.900129,
+  "params": {
+    "funding_lambda": 1.0,
+    "rebalance_freq": 3,
+    "buffer": 2.0,
+    "max_k": 10,
+    "min_k": 5,
+    "denom": 3,
+    "weight_cap": null,
+    "factor_weights": {
+      "parkinson_30d": 1.0,
+      "vol_30d": 1.0,
+      "tail_count_30d": 0.5
+    },
+    "winsor_k": 3.0,
+    "tail_window": 30,
+    "tail_abs_ret_threshold": 0.2,
+    "taker_fee": 0.0004,
+    "slippage": 0.0005
+  },
+  "universe_rule": {
+    "min_listed_days": 180,
+    "lookback_days": 30,
+    "max_missing_bars": 2,
+    "top_n": 30,
+    "min_pool_to_trade": 15
+  },
+  "universe_rebuild_check": {
+    "asof": "2026-09-30",
+    "month": "2026-10"
+  },
+  "decision_rule": {
+    "min_days_for_conclusion": 250,
+    "no_param_change": true,
+    "note": "未达 250 个交易日前只记录，不调参、不改规则、不据此改对外口径"
+  },
+  "hash_note": "strategy.yaml 的任何改动都会让脚本拒绝运行；要改规则，必须重建冻结文件并重新开始计数"
+}

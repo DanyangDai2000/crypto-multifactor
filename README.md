@@ -24,8 +24,10 @@ The headline result is **negative**, and that is the point:
 | Maximum drawdown | −81.97% | — | −63.48% |
 
 Across the five cut points we report, the diagnostic segment runs from **−11.12% to −44.34%**, so the
-single −44.34% figure is the worst of five, not a summary of them. The main cut is the earliest one
-(2024-07) by a stated rule: first cut with a full 24-month training window ahead of it.
+single −44.34% figure is the worst of five, not a summary of them. The main cut is the earliest one (2024-07): it is the
+longest of the five, and it does not start just after the 2024-Q4 peak. That choice was made after
+seeing all five and is not a pre-registered rule; the full ladder is tabulated in
+`RESEARCH_REPORT.md` §5.4, so a reader can switch cuts.
 
 And once multiple testing is priced in honestly:
 

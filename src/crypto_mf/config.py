@@ -148,7 +148,7 @@ def summary() -> str:
     """一行配置指纹 + 多行关键参数，适合打印在每个阶段输出的开头。"""
     lines = [
         f"[config] {LABEL}  digest={digest()}",
-        f"         区间 {START} ~ end（封存期 {OOS_START} 起）"
+        f"         区间 {START} ~ end（诊断期 {OOS_START} 起）"
         f" | 成本 单边 {COST_RATE:.2%}（taker {TAKER_FEE:.2%} + 滑点 {SLIPPAGE:.2%}）",
         f"         因子 {FACTOR_WEIGHTS} | K=min({MAX_K}, M/{DENOM})，K<{MIN_K} 空仓"
         f" | buffer={BUFFER} | 调仓 {FREQ}D | λ={FUNDING_LAMBDA}"

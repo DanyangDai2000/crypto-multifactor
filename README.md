@@ -31,8 +31,14 @@ seeing all five and is not a pre-registered rule; the full ladder is tabulated i
 
 And once multiple testing is priced in honestly:
 
-- **Deflated Sharpe Ratio = 0.600**, deflating across **N = 651** trials in the experiment ledger
-  (this number covers every sweep ever run, not the 48-strategy grid).
+- **Deflated Sharpe Ratio = 0.600**, deflating across **N = 651** trials — the sum of the six ledger
+  groups (factor screens, parameter grid, sensitivity, tradable layer, beta management, risk
+  controls). The 4 long-short variants and the 22 position-smoothing variants are reported
+  separately and are **not** in this N; feeding them in on top (N = 677) gives 0.598, but that is a
+  sensitivity calculation with every other DSR input held fixed — it is not an estimate of the number
+  of effective independent trials. So 0.600 depends on where the trial boundary is drawn: leaving
+  those variants out may overstate significance. It is not a strict bound in either direction, and it
+  is not the 48-strategy grid.
 - **White Reality Check p = 0.092** (benchmark = 0) and **p = 0.237** (benchmark = equal-weight same
   universe); **Hansen SPA consistent p = 0.246**. Both tests run over the **48 candidate strategies**
   in the lambda/frequency/buffer grid.
@@ -42,8 +48,10 @@ And once multiple testing is priced in honestly:
 - **Beta explains 56.1%** of gross log return over the full sample, 27.0% in the 2024-07 diagnostic
   segment and 77.8% in the 2025-01 one.
 
-Read together: the composite factor does not clear a defensible significance bar, most of the
-"alpha" is market beta, and parameter selection inside a 48-cell grid is coin-flip reliable.
+Read together: the composite factor does not clear a defensible significance bar; the model attributes
+56.1% of full-sample gross log return to beta; and selection inside that 48-cell grid does no better
+than chance over the CSCV splits used. Each of the three is scoped to the sample and the candidate set
+named beside it.
 
 ## Labels: what is and is not out of sample
 
@@ -52,8 +60,9 @@ buffer were chosen after looking at the full 2020-2026 sample, and the 2025+ dat
 the rolling selection below. Those stretches are therefore labelled **diagnostic period**, never
 out-of-sample.
 
-The only genuinely unseen data is what arrived after 2026-10-31, and that is handled separately by
-`scripts/forward_eval.py` against a frozen rule file (`config/forward_freeze.json`). See
+Data after the 2026-10-31 cut is scored separately by `scripts/forward_eval.py` against a frozen rule
+file (`config/forward_freeze.json`). That window was not used in fitting, but it was already
+observable when the rule file was written on 2026-12-06 — so it is post-cut, not unseen. See
 *Forward evaluation* below. The full reconciliation between the gate report and this README, with
 the six places they used to disagree, is in `docs/口径审计.md`.
 
@@ -74,7 +83,12 @@ Six stages, each writing a versioned artifact set under `artifacts/`.
 | 2 portfolio | How do ranking, sizing and funding cost interact? | baseline / cap / funding / rebalance / period sweeps |
 | 3 risk | How much of the return is exposure? | NAV, regime diagnostics, 17 sizing variants |
 | 4 robustness | Does it survive cost, capacity and sub-period changes? | 4a-4d robustness blocks |
-| 5 tradable | What is actually executable after filters and costs? | execution, exposure, k-cap, tradable NAV |
+| 5 tradable¹ | What is actually executable after filters and costs? | execution, exposure, k-cap, tradable NAV |
+
+¹ Stage 5 has no CLI stage in `run_stage.py`; run it as `python -m crypto_mf.experiments.tradable`.
+`run_pipeline.py` with no flags executes report stages 2–4 only; `--from-data` adds 0 and 1. Note that
+`run_stage.py` prints `阶段5` for the audit chain (`audit`) under the project's own closing numbering,
+which is not the same as stage 5 in the table above.
 
 Universe: USDT-M perpetuals listed >= 180 days, ranked monthly on 30-day quote volume, Top 30, with
 zero-volume placeholder candles dropped and `data_end` defined as the last date with positive quote
@@ -88,20 +102,27 @@ a value there invalidates the downstream chain by construction.
 
 `scripts/verify.py` runs five independent gates:
 
-| Gate | What it proves |
+| Gate | What it checks |
 |---|---|
-| `config` | every tuned parameter traces to a single source; no magic numbers in scripts |
+| `config` | every tuned parameter traces to a single source; no tuned constant is hard-coded in scripts |
 | `lookahead` | universe membership is point-in-time, not reconstructed after the fact |
-| `data_source` | raw Binance files match recorded checksums |
+| `data_source` | fields and history depth on `data.binance.vision` are usable (needs network; not a checksum gate) |
 | `expected` | 42 headline numbers recompute from artifacts within stated tolerances |
 | `freeze` | input data hashes match the frozen manifest |
 
 All 42 expected-value checks currently **PASS**. The gate report is committed at
 `artifacts/verify/expected_report.md`, so a reader can see the tolerance each number was held to
-instead of taking a table on trust.
+instead of taking a table on trust. A passing gate means the named property was checked on this run
+and held; it is not a proof that the pipeline is free of the bias in question.
 
-`pytest` adds 18 tests across five files: backtest reproducibility, config consistency, data
-quality, no-lookahead, and audit wiring.
+`data_source` is a networked probe of the source, not a checksum: it issues HEAD/GET requests to
+`data.binance.vision` and checks field semantics and history depth. Offline it fails, and
+`verify.py all` then reports NO-GO. Skip that gate when reproducing offline and rely on `freeze`,
+which is the one that compares local inputs against the sha256 manifest.
+
+The 18 tests in `tests/` are plain functions with assertions — each file runs directly with
+`.venv/bin/python tests/test_x.py`, and no pytest-specific features are used. `pytest` is not in
+`requirements.txt`, so it is not needed.
 
 ## The audit layer
 
@@ -114,8 +135,8 @@ What differs from a standard factor backtest is `src/crypto_mf/audit/`:
 - `overfit.py` — PBO via combinatorially symmetric cross-validation, plus RC and SPA over the grid.
 - `inference.py` — White Reality Check and Hansen SPA against three benchmarks.
 - `walkforward.py` — rolling evaluation. The grid is **48 candidate strategies**; the evaluation runs
-  **9 windows** of six months each, from 2022-09 to 2026-10. The earlier "48-window" wording was
-  wrong: 48 is the number of candidates, not windows.
+  **9 rolling test segments** from 2022-09 to 2026-10 — eight of six months plus a final two-month
+  stub (2026-09 to 2026-10). 48 is the number of candidates, not windows.
 - `sign_audit.py` — verifies factor direction was not flipped after seeing returns.
 
 Two facts about the rolling evaluation, both uncomfortable:
@@ -129,7 +150,7 @@ Two facts about the rolling evaluation, both uncomfortable:
 
 The nested version — 96 candidates, with the tail weight (i.e. the factor set) also inside the
 selection — picks three distinct configurations and lands at Sharpe 0.3305, below the 48-cell grid.
-Adding a layer of rolling selection did not buy out-of-sample performance.
+Adding a layer of rolling selection did not improve test-segment performance.
 
 Sensitivity is reported as a range, not a point: holding width K alone moves NAV from 0.52x to
 6.83x, and lambda, rebalance frequency and pool width each move it further. Those ranges sit in
@@ -153,12 +174,17 @@ the candidate grid and the factor set were chosen after seeing full-sample resul
 design-freedom ledger rather than fixed by the walk-forward); the buffer state carries across
 windows, so segment returns are not independent; and cost is a constant.
 
-## Forward evaluation (unseen data)
+## Forward evaluation (post-cut, not unseen)
 
 `config/forward_freeze.json` freezes the rule on 2026-12-06 with a data cut at 2026-10-31, and
-`scripts/forward_eval.py` evaluates only what arrived after that cut. The script refuses to run if
+`scripts/forward_eval.py` scores only trading days after that cut. The script refuses to run if
 `strategy.yaml`'s hash has changed, and it aborts unless the frozen segment reproduces NAV
 2.900129 exactly at the cut before it reports anything.
+
+One correction to the label: the rule file was written five days after the first window closed, so
+November 2026 was already observable when the rule was frozen. What makes the window usable is that
+nothing in the frozen file — parameters, universe rule, factor definitions — was fitted on it, not
+that its prices were unknown. Strictly unseen data starts 2026-12-07, and there is none yet.
 
 Result for the first window, 2026-11-01 to 2026-11-30 (30 trading days):
 
@@ -175,13 +201,85 @@ change during the month, so none of this is a trading result. Report: `artifacts
 
 ## Reproduce
 
+`requirements.txt` pins the runtime; `numpy==2.0.2` / `pandas==2.3.3` have no Python 3.13 wheels, so
+use Python 3.9. `.venv/` is not committed — if you migrated this folder from another path, rebuild it
+rather than reusing it (the old `.venv/bin/pip` shebang points at the dead path; `python -m pip`
+works).
+
 ```bash
-python -m venv .venv && .venv/bin/pip install -e .
-.venv/bin/python scripts/run_pipeline.py     # stages 0 to 5
-.venv/bin/python scripts/verify.py all       # five gates
-.venv/bin/pytest -q                          # 18 tests
-PYTHONPATH=src .venv/bin/python scripts/forward_eval.py   # forward window, if new data exists
+# 0 — environment (network: PyPI)
+python3.9 -m venv .venv        # any CPython 3.9; here /usr/bin/python3 is 3.9.6
+.venv/bin/python -m pip install -r requirements.txt      # pinned deps, includes ccxt for download
+.venv/bin/python -m pip install -e . --no-deps           # makes src/ importable
+
+# 1 — data (network: data.binance.vision; ~353.6 MB / 1,824 files, several minutes to an hour)
+.venv/bin/python scripts/run_stage.py stage0_data --with-download
+#    per-symbol csv already in data/raw/: clean only, no network
+.venv/bin/python scripts/run_stage.py stage0_data
+
+# 1b — rebuild both panels from data/raw/ with no network. There is no CLI for this: stage0 skips
+#      clean whenever data/processed/ holds only the two panel files, so it is a pair of library
+#      calls. Step 1b is what a fresh clone with raw data but no panels has to run.
+PYTHONPATH=src .venv/bin/python - <<'PY'      # raw klines -> per-symbol csv (one call per file)
+import pandas as pd
+from crypto_mf.data.download import clean_frame
+from crypto_mf.paths import RAW, PROCESSED
+for p in sorted((RAW / "klines").glob("*.csv")):
+    c, _ = clean_frame(pd.read_csv(p))
+    c[["ts", "open", "high", "low", "close", "volume", "quote_volume"]].to_csv(
+        PROCESSED / f"{p.stem}.csv", index=False)
+PY
+PYTHONPATH=src .venv/bin/python -c \
+  "from crypto_mf.data import clean, funding; clean.main(); funding.main()"
+
+# 2 — factors and portfolio (no network; 16.1 min measured for stages 0-4, of which stage1 ~14 min)
+.venv/bin/python scripts/run_pipeline.py --from-data --only 0,1,2,3,4   # stages 0 to 4
+#    --from-data alone keeps the default stage list (2-4); --only is what adds 0 and 1
+
+# 3 — audit chain (no network; 8.1 min measured on 2026-12-07; budget more on a slower machine)
+.venv/bin/python scripts/run_stage.py audit
+
+# 4 — gates and tests (no network except data_source)
+.venv/bin/python scripts/verify.py config
+.venv/bin/python scripts/verify.py lookahead              # ~2 min
+.venv/bin/python scripts/verify.py data_source            # needs network; skip offline
+.venv/bin/python scripts/verify.py expected --with-audit   # 42 items; needs step 3
+.venv/bin/python scripts/verify.py freeze
+for f in tests/test_*.py; do .venv/bin/python "$f"; done   # 18 tests, pytest not required
+
+# 5 — post-cut window (needs data/forward/, filled by scripts/fetch_forward.py --month YYYY-MM)
+PYTHONPATH=src .venv/bin/python scripts/forward_eval.py
 ```
+
+`verify.py all` runs the five gates in sequence but leaves `artifacts/verify/expected_report.md` at
+the 20 core items; rerun `expected --with-audit` afterwards if you want the 42-item report.
+
+Status of these commands as of the 2026-12-07 check: steps 0, 4 and 5 were run end to end in a
+throwaway venv (`/usr/bin/python3`, 3.9.6; `requirements.txt` then `-e . --no-deps`) — five gates
+PASS, `expected --with-audit` 42/42, 18/18 tests, and step 5 reproduced NAV 2.900129 at the cut.
+
+Step 2 was re-run on 2026-12-07 from the committed panels, in a throwaway copy of the folder so the
+original artifacts stayed untouched: 16.1 min, exit 0, `expected` 20/20, and **160 of 161** artifact
+files came out byte-identical. The one difference is `symbol_metadata.csv` /
+`kline_quality_report.csv`, where 525 `status_final` values flip because that field is defined
+against the wall clock — see limitation 6.
+
+Step 1b (rebuild both panels from `data/raw/`, no network) was re-run on 2026-12-07 in the same kind
+of throwaway copy: 917 `clean_frame()` calls on the raw per-symbol files produced 625,200 rows, and
+`klines_daily.csv`, `funding_raw.csv` and `funding_daily.csv` all came out **byte-identical** to the
+committed ones. It is a pair of library calls rather than a packaged command, which is why it is
+spelled out above instead of hidden behind a script name.
+
+Step 3 (the audit chain) was re-run on 2026-12-07, also in a throwaway copy: **8.1 min**, exit 0,
+`expected --with-audit` **42/42** on the rebuilt artifacts, and **156 of 161** artifact files
+byte-identical. The five that differ are all cosmetic: the four SVG figures carry a `dc:date`
+timestamp and matplotlib's per-process random element ids (the PNG renders of the same figures have
+identical pixel payload), and `rigor/overfit/rc_spa.csv` differs in the last bit on the `pool`
+benchmark row (relative 1e-16; the p-values and the chosen strategy are unchanged at printed
+precision). Nothing that feeds a reported number moved.
+
+Step 1's network download (`--with-download`) is the only part of this list still unverified: it needs
+data.binance.vision and ~354 MB, and the raw files are already on disk here.
 
 Data is downloaded from Binance's public archive and frozen by hash; `data/` is not committed, and
 `data/forward/` is deliberately outside the freeze manifest so that new data cannot contaminate the
@@ -196,10 +294,12 @@ src/crypto_mf/
   factors/     engine  research
   portfolio/   construction  backtest  ledger
   risk/        controls  audits
+  experiments/ stage2_portfolio  stage4_robustness  tradable  tradable_smooth  beta_management  long_short
   audit/       ledger  freedom  overfit  inference  walkforward  sign_audit  tables  figures
+               rigor  rigor2
   verify/      config_consistency  lookahead  data_source  expected  freeze
-scripts/     run_pipeline.py  run_stage.py  verify.py  forward_eval.py
-docs/        口径审计.md
+scripts/     run_pipeline.py  run_stage.py  verify.py  fetch_forward.py  forward_eval.py
+docs/        口径审计.md  V1_诊断报告.md
 tests/       18 tests
 artifacts/   per-stage outputs, figures, gate reports, forward/
 ```
@@ -207,12 +307,24 @@ artifacts/   per-stage outputs, figures, gate reports, forward/
 ## Known limitations
 
 1. **Nothing here is out of sample.** Parameters were set on the full sample; 2025+ is a diagnostic
-   period, not a holdout. The only unseen-data evidence is the forward window, which is 30 days old.
+   period, not a holdout. The forward window is post-cut rather than unseen, and it is 30 days old.
 2. **Cost is a constant.** 4 bp taker + 5 bp slippage, flat. Real execution on small-cap perpetuals
    is state-dependent; `artifacts/rigor/capacity.csv` is an approximation, not a book simulation.
-3. **Funding is charged, not used as a signal.** Lambda penalises expensive-to-hold names, but the
-   funding series is not used predictively.
+3. **Funding is charged as cash and enters the score only as a cost penalty.** Lambda = 1 pushes
+   expensive-to-hold names down the ranking — cost avoidance, not return prediction:
+   `funding_z_30d` has a standalone IC of −0.003 (q = 0.52). The cash it actually costs is −44.79%
+   of NAV over the full sample.
 4. **The pool is thin.** Top 30 by liquidity means concentration limits bind most of the time; the
    `k_cap` sweep shows capping only costs return here.
 5. **Selection was not pre-registered.** The design-freedom ledger documents this rather than fixing
-   it. From 2026-12 onward the rule is frozen, so the next window is pre-registered by construction.
+   it. What exists from 2026-12-06 is a recorded freeze: `config/forward_freeze.json` pins the
+   parameters, the universe rule, the data cut, the expected NAV at the cut and the decision
+   threshold, and refuses to run if `strategy.yaml`'s hash moves. It does not hash the code, and the
+   file carries no third-party timestamp — so it is a recorded freeze, not an immutable
+   pre-registration.
+6. **One derived field depends on the wall clock.** `status_final` in `symbol_metadata.csv` and
+   `kline_quality_report.csv` is `delisted` when `data_end` is more than 30 days before *today*, so
+   the same frozen data yields `trading` on one run date and `delisted` 30 days later. Nothing reads
+   the field downstream and no reported number moves, but a reader diffing two runs will see ~525
+   rows flip. Anchoring the comparison to `max(data_end)` instead of `date.today()` would make it
+   stable; that change has not been made.

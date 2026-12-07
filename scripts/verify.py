@@ -24,7 +24,7 @@ from crypto_mf.utils.logging import banner  # noqa: E402
 CHECKS = {
     "config": ("配置一致性（定型参数只有一处出处）", "crypto_mf.verify.config_consistency", {}),
     "lookahead": ("无前视（universe point-in-time 正确）", "crypto_mf.verify.lookahead", {}),
-    "data_source": ("数据源（Binance 原始文件与本地一致）", "crypto_mf.verify.data_source", {}),
+    "data_source": ("数据源（data.binance.vision 字段与历史深度可用；需联网，非校验和闸门）", "crypto_mf.verify.data_source", {}),
     "expected": (
         "期望值（报告主链的每个数字可从产物独立重算）",
         "crypto_mf.verify.expected",

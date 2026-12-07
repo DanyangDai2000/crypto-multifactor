@@ -161,7 +161,7 @@ def yearly_stats(res: dict, ledger: pd.DataFrame) -> pd.DataFrame:
 
 
 def oos_stats(res: dict, ledger: pd.DataFrame, start: Optional[str] = None) -> dict:
-    """封存期（样本外）表现：起点取 config.OOS_START，此处只读取、不调参。"""
+    """诊断期表现：起点取 config.OOS_START，此处只读取、不调参。"""
     start = start or cfg.OOS_START
     nav, net = res["nav"], res["net_ret"]
     seg = nav[nav.index >= pd.Timestamp(start)]
@@ -258,7 +258,7 @@ def main():
 
     print()
     print("=" * 112)
-    print(f"封存期（{oos['start']} 起）表现 —— 阶段2 设定的样本外区间，只读取不调参")
+    print(f"诊断期（{oos['start']} 起）表现 —— 阶段2 设定的后段区间，只读取不调参")
     print("=" * 112)
     print(f"  区间 {oos['start']} ~ {oos['end']}；收益 {oos['ret']:.2%} / Sharpe {oos['sharpe']:.2f} / "
           f"最大回撤 {oos['max_dd']:.2%}")

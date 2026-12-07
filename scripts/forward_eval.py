@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""前向评估：冻结规则 + 冻结之后才产生的数据。
+"""截点后诊断：冻结规则 + 数据截点之后的交易日。
 
 它不是什么
 ----------
@@ -12,9 +12,9 @@
 ----
 1. 读 config/forward_freeze.json（参数、数据截点、复现基准、结论门槛）。
 2. 校验当前 config/strategy.yaml 的指纹与冻结时一致；不一致直接退出。
-3. 冻结数据（data/processed，止于截点）+ 前向数据（data/forward，截点之后）拼接。
-4. 用同一套规则重算标的池、因子、目标持仓，回测只跑到前向数据的最后一天。
-5. 先校验截点当日净值是否等于冻结时记录的值（复现检查），不等则判前向结果无效。
+3. 冻结数据（data/processed，止于截点）+ 截点后数据（data/forward，截点之后）拼接。
+4. 用同一套规则重算标的池、因子、目标持仓，回测只跑到截点后数据的最后一天。
+5. 先校验截点当日净值是否等于冻结时记录的值（复现检查），不等则判截点后结果无效。
 6. 只统计截点之后的收益，写 artifacts/forward/。
 
 用法
@@ -137,7 +137,7 @@ def main() -> None:
     freeze = json.loads(FREEZE_FILE.read_text(encoding="utf-8"))
     cut = pd.Timestamp(freeze["data_cut"])
     log("=" * 88)
-    log(f"前向评估 · 冻结于 {freeze['frozen_at']} · 数据截点 {cut.date()}")
+    log(f"截点后诊断 · 冻结于 {freeze['frozen_at']} · 数据截点 {cut.date()}")
     log("=" * 88)
 
     cur_fp = sha12(ROOT / "config" / "strategy.yaml")
@@ -150,9 +150,9 @@ def main() -> None:
     kl_fwd = load_forward_klines(cut)
     fu_fwd = load_forward_funding(cut)
     if kl_fwd.empty:
-        log("没有截点之后的新数据，前向评估为空。规则已冻结，等数据到达后重跑本脚本。")
+        log("没有截点之后的新数据，截点后窗口为空。规则已冻结，等数据到达后重跑本脚本。")
         return
-    log(f"前向数据：{kl_fwd['symbol'].nunique()} 个币、{kl_fwd['date'].nunique()} 个交易日 "
+    log(f"截点后数据：{kl_fwd['symbol'].nunique()} 个币、{kl_fwd['date'].nunique()} 个交易日 "
         f"（{kl_fwd['date'].min().date()} ~ {kl_fwd['date'].max().date()}）")
     if args.dry_run:
         return
@@ -163,7 +163,7 @@ def main() -> None:
     fu = pd.concat([fu_frozen[["date", "symbol", "funding_sum_1d"]], fu_fwd], ignore_index=True)
     fu = fu.drop_duplicates(subset=["date", "symbol"]).sort_values(["symbol", "date"]).reset_index(drop=True)
     dl._cache["klines"] = kl
-    # funding 需要完整列：前向行其余字段置空，只有 funding_sum_1d 参与策略
+    # funding 需要完整列：截点后行其余字段置空，只有 funding_sum_1d 参与策略
     base_cols = list(fu_frozen.columns)
     fu_full = fu.reindex(columns=base_cols)
     dl._cache["funding"] = fu_full
@@ -182,7 +182,7 @@ def main() -> None:
                            {k: min(v, prev_asof) for k, v in last_seen.items()})
     frozen_pool = set(uni[(uni["month"] == expect_month) & (uni["universe_flag"] == 1)]["symbol"])
     if pool_check != frozen_pool:
-        raise SystemExit(f"池规则无法复现冻结表（{expect_month}），前向结果不可信："
+        raise SystemExit(f"池规则无法复现冻结表（{expect_month}），截点后结果不可信："
                          f"{sorted(pool_check ^ frozen_pool)}")
     log(f"池规则复现检查：{expect_month} 池 {len(frozen_pool)} 个，一致")
 
@@ -200,7 +200,7 @@ def main() -> None:
     uni_ext = pd.concat([uni, pd.DataFrame(new_rows)], ignore_index=True)
     dl._cache["universe"] = uni_ext
 
-    # ---- 回测：从冻结起点一路跑到前向数据末尾 ----
+    # ---- 回测：从冻结起点一路跑到截点后数据末尾 ----
     uni_map = dl.universe_by_month()
     dates = dl.trading_dates()
     alpha, _ = s3._build_alpha_factors()
@@ -214,7 +214,7 @@ def main() -> None:
     ok = abs(nav_cut - ref) <= 1e-6
     log(f"复现检查：截点净值 {nav_cut:.6f} vs 冻结值 {ref:.6f} → {'PASS' if ok else 'FAIL'}")
     if not ok:
-        raise SystemExit("冻结段未能复现，前向结果无效（先查数据拼接，不要先看收益）。")
+        raise SystemExit("冻结段未能复现，截点后结果无效（先查数据拼接，不要先看收益）。")
 
     net = res["net_ret"]
     fwd = net[net.index > cut]
@@ -257,9 +257,19 @@ def main() -> None:
         OUT / "daily.csv", index=False, encoding="utf-8-sig")
 
     s = summary.iloc[0]
+    # 窗口性质按「窗口最后交易日 vs 冻结日」判定，而不是按脚本名义判定：
+    # 若在冻结日之前就已收盘，只能叫截点后诊断；冻结日之后才产生的数据才叫前向。
+    frozen_day = pd.Timestamp(freeze["frozen_at"])
+    if pd.Timestamp(s["eval_to"]) < frozen_day:
+        window_nature = (f"截点后诊断——窗口最后交易日 {s['eval_to']} 早于冻结日 {frozen_day.date()}，"
+                         "该段价格在冻结时已经收盘；规则没有在该段上拟合，但该段也不是「未见」")
+    else:
+        window_nature = (f"前向——窗口最后交易日 {s['eval_to']} 晚于冻结日 {frozen_day.date()}，"
+                         "该段价格在冻结时尚未出现")
     md = [
-        "# 前向评估（冻结后新数据）",
+        "# 截点后诊断（不是前向测试）",
         "",
+        f"- 窗口性质：{window_nature}",
         f"- 冻结日：{freeze['frozen_at']}　数据截点：{cut.date()}",
         f"- 评估区间：{s['eval_from']} ~ {s['eval_to']}（{n} 个交易日）",
         f"- 恢复的规则：λ={cfg.FUNDING_LAMBDA} / {cfg.FREQ} 日调仓 / buffer={cfg.BUFFER} / "
@@ -283,7 +293,7 @@ def main() -> None:
         "## 这一层不能回答什么",
         "",
         "- 30 个交易日不足以分辨 Sharpe 0.6 与 0 的差别；区间收益只能当记录，不能当证据。",
-        "- 前向数据只覆盖冻结时确定的当月池（30 个币），池外新币没有数据，会被静默排除。",
+        "- 截点后数据只覆盖冻结时确定的当月池（30 个币），池外新币没有数据，会被静默排除。",
         "- 成本仍是常数；真实盘口在小币上更差。",
         f"- 区间 BTC {s['btc_ret']:+.2%}、池等权 {s['pool_equal_weight_ret']:+.2%}；"
         f"组合 {s['net_ret']:+.2%} 与两者的差，才是这段时间里能谈 alpha 的部分。",

@@ -425,12 +425,12 @@ def main():
     print(f"  注：固定仓位对照组的 Sharpe 全部为 {base_sharpe:.2f}，与满仓完全相同——"
           f"这是降杠杆不改变风险收益比的直接证据。")
 
-    # ---------- 封存期 ----------
+    # ---------- 诊断期 ----------
     print()
     print("=" * 124)
-    print(f"封存期（{OOS_START} 起，样本外）对照")
+    print(f"诊断期（{OOS_START} 起）对照")
     print("=" * 124)
-    print(f"  {'方案':<36s}{'封存期收益':>11s}{'封存期回撤':>11s}{'封存期Sharpe':>13s}")
+    print(f"  {'方案':<36s}{'诊断期收益':>11s}{'诊断期回撤':>11s}{'诊断期Sharpe':>13s}")
     print("  " + "-" * 76)
     for r in rows:
         print(f"  {r['label']:<36s}{r['oos_ret']:>11.2%}{r['oos_dd']:>11.2%}{r['oos_sharpe']:>13.2f}")

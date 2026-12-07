@@ -85,7 +85,9 @@ def benchmark_series(close: pd.DataFrame, uni_map: dict, dates) -> pd.DataFrame:
         pool = uni_map.get(t.strftime("%Y-%m"))
         if not pool:
             continue
-        cols = [c for c in pool if c in ret1.columns]
+        # uni_map 的 value 是 set，直接遍历的列顺序随 PYTHONHASHSEED 变化；
+        # 排序后再求均值，保证逐位可复现（等权语义不受影响）。
+        cols = sorted(c for c in pool if c in ret1.columns)
         if not cols:
             continue
         v = ret1.loc[t, cols].dropna()

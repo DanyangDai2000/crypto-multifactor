@@ -271,12 +271,20 @@ committed ones. It is a pair of library calls rather than a packaged command, wh
 spelled out above instead of hidden behind a script name.
 
 Step 3 (the audit chain) was re-run on 2026-12-07, also in a throwaway copy: **8.1 min**, exit 0,
-`expected --with-audit` **42/42** on the rebuilt artifacts, and **156 of 161** artifact files
-byte-identical. The five that differ are all cosmetic: the four SVG figures carry a `dc:date`
-timestamp and matplotlib's per-process random element ids (the PNG renders of the same figures have
-identical pixel payload), and `rigor/overfit/rc_spa.csv` differs in the last bit on the `pool`
-benchmark row (relative 1e-16; the p-values and the chosen strategy are unchanged at printed
-precision). Nothing that feeds a reported number moved.
+`expected --with-audit` **42/42** on the rebuilt artifacts. **156 of 161** artifact files came out
+byte-identical in that particular run; the five that differed were the four SVG figures (a `dc:date`
+timestamp plus matplotlib's per-process random element ids — the PNG renders of the same figures have
+identical pixel payload) and one float row in `rigor/overfit/rc_spa.csv`.
+
+That last one was not a stale artifact: `universe_by_month()` returns sets, and the equal-weight pool
+benchmark summed the member returns in set-iteration order, which Python randomises per process
+(`PYTHONHASHSEED`). The row moved in the last two or three bits on every fresh process, so 156 was
+also a draw rather than a fixed number. Sorting the column list in `audit/overfit.py` made the row
+deterministic (checked across hash seeds); the CSV was regenerated once. The four figures are still
+not reproducible, so a full rerun cannot give 161/161 — the expected count is now **157 of 161**, with
+the four SVGs as the only remaining differences. That 157 was not measured by re-running the whole
+chain, only inferred from the difference set above. Nothing that feeds a reported number moved in any
+of this: the p-values, the chosen strategy and the expected-value gate are unaffected.
 
 Step 1's network download (`--with-download`) is the only part of this list still unverified: it needs
 data.binance.vision and ~354 MB, and the raw files are already on disk here.
@@ -328,3 +336,14 @@ artifacts/   per-stage outputs, figures, gate reports, forward/
    the field downstream and no reported number moves, but a reader diffing two runs will see ~525
    rows flip. Anchoring the comparison to `max(data_end)` instead of `date.today()` would make it
    stable; that change has not been made.
+7. **Three more equal-weight means still sum in set order.** `universe_by_month()` returns sets, so any
+   code that iterates a pool and then averages its members depends on `PYTHONHASHSEED`. The pool
+   benchmark in `audit/overfit.py` was sorted and regenerated; these three were left as they are:
+   `portfolio/baselines.py:25` (equal-weight benchmark), `experiments/stage4_robustness.py:414`
+   (held vs unheld split), `scripts/forward_eval.py:239` (the post-cut pool return). Each can move a
+   printed value in the last two or three bits between processes — order 1e-16 relative, i.e. below
+   every tolerance in `config/expected_values.json` (the tightest is 1e-6) and far below the distance
+   from any reported value to its decision threshold. They were not fixed in the same pass because each
+   would rewrite its artifact set and none of them feeds a number that changes sign or crosses a
+   threshold; sorting the column list the same way would be the fix if these files are ever
+   regenerated for another reason.

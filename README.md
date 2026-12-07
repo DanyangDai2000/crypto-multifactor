@@ -280,11 +280,13 @@ That last one was not a stale artifact: `universe_by_month()` returns sets, and 
 benchmark summed the member returns in set-iteration order, which Python randomises per process
 (`PYTHONHASHSEED`). The row moved in the last two or three bits on every fresh process, so 156 was
 also a draw rather than a fixed number. Sorting the column list in `audit/overfit.py` made the row
-deterministic (checked across hash seeds); the CSV was regenerated once. The four figures are still
-not reproducible, so a full rerun cannot give 161/161 — the expected count is now **157 of 161**, with
-the four SVGs as the only remaining differences. That 157 was not measured by re-running the whole
-chain, only inferred from the difference set above. Nothing that feeds a reported number moved in any
-of this: the p-values, the chosen strategy and the expected-value gate are unaffected.
+deterministic (checked across hash seeds); the CSV was regenerated once. A second full run of the
+audit chain on 2026-12-07 (**482.6 s**, exit 0, `expected --with-audit` 42/42 on the rebuilt set) left
+**157 of 161** files byte-identical, and the only four differences are the SVG figures — their
+`dc:date` and matplotlib's random element ids differ, while the PNG renders are identical pixel for
+pixel. So 161/161 is not reachable from this pipeline without touching the figure metadata; 157 is.
+Nothing that feeds a reported number moved in any of this: the p-values, the chosen strategy and the
+expected-value gate are unaffected.
 
 Step 1's network download (`--with-download`) is the only part of this list still unverified: it needs
 data.binance.vision and ~354 MB, and the raw files are already on disk here.

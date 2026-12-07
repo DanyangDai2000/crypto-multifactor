@@ -53,6 +53,27 @@ Read together: the composite factor does not clear a defensible significance bar
 than chance over the CSCV splits used. Each of the three is scoped to the sample and the candidate set
 named beside it.
 
+## Backtest at a glance
+
+Main chain: lambda = 1, 3-day target smoothing, buffer 2.0, no per-coin cap, K = min(10, universe / 3).
+Turnover is 0.72% per side per day, cumulative trading cost 2.90% of gross, cumulative funding -44.79%
+in cash terms.
+
+![Net asset value against two benchmarks](artifacts/figures/fig3_nav.png)
+
+The fixed configuration ends at 2.91x, the equal-weight pool on the same universe at 0.56x, BTC
+buy-and-hold at 6.84x. Beating the cross-sectional benchmark and losing to BTC is the entire verdict in
+one picture.
+
+![Drawdown path](artifacts/figures/fig4_drawdown.png)
+
+Maximum drawdown is -81.97% for the fully invested chain. The ema15 cash overlay cuts it to -31.32% but
+lowers Sharpe at every K, so it is reported as a diagnostic and not as a fix. Figure text is Chinese
+because the underlying report is; every number quoted here is in the tables above.
+
+Two more figures sit in the same folder: `fig1_universe.png` (point-in-time universe churn) and
+`fig2_factor_ic.png` (rank IC by factor family and holding horizon).
+
 ## Labels: what is and is not out of sample
 
 Nothing in this project is out of sample in the strict sense. The lambda, rebalance frequency and

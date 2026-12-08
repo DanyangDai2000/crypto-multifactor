@@ -3,6 +3,12 @@
 Cross-sectional multi-factor research on Binance USDT-M perpetual futures, daily frequency.
 Built as a **research audit trail**, not a track record.
 
+**Status — closed, 2026-12-07. Verdict — No-Go.** No further features will be added; only
+reproducibility fixes and bug fixes. The project is kept because the falsification is the result:
+the same scaffolding that produced a 0.61 Sharpe also produced the four pieces of evidence that
+disqualify it. The dataset behind every number here is archived as a release asset
+(`data-freeze-2026-10-31`) so the reported figures stay recomputable as the live archive grows.
+
 ## What this is
 
 A full pipeline from raw exchange data to a tradable signal, wrapped in a verification chain that
@@ -227,16 +233,38 @@ use Python 3.9. `.venv/` is not committed — if you migrated this folder from a
 rather than reusing it (the old `.venv/bin/pip` shebang points at the dead path; `python -m pip`
 works).
 
+### Where the data comes from
+
+Two routes. Take the first one if the goal is to match the numbers in this file.
+
+**Frozen archive — reproduces every number here.** The 1,818 raw files (45 MB; packed with a fixed
+mtime, zeroed ownership and no gzip timestamp, so re-packing the same tree yields the same hash) are
+attached to the `data-freeze-2026-10-31` release:
+
+```bash
+curl -LO https://github.com/DanyangDai2000/crypto-multifactor/releases/download/data-freeze-2026-10-31/raw_freeze_2026-10-31.tar.gz
+shasum -a 256 raw_freeze_2026-10-31.tar.gz
+# e38fc86d469fa82959fe6d5ddb08a285a9430030c9257157a862c1f4e4bd877d
+tar -xzf raw_freeze_2026-10-31.tar.gz -C data      # creates data/raw/
+```
+
+**Live archive — studies the method, does not reproduce the numbers.** `--with-download` fetches from
+`data.binance.vision`. That archive keeps growing, and the main chain has no hard data cut: the
+`end: 2026-10-31` in `config/expected_values.json` is an assertion checked at the end, not a filter
+applied to the panel. A run today therefore builds a longer panel and lands on different NAV, Sharpe
+and drawdown, and `verify expected` fails against the values printed below. That is current
+behaviour, not a bug — it is the reason the frozen archive exists.
+
 ```bash
 # 0 — environment (network: PyPI)
 python3.9 -m venv .venv        # any CPython 3.9; here /usr/bin/python3 is 3.9.6
 .venv/bin/python -m pip install -r requirements.txt      # pinned deps, includes ccxt for download
 .venv/bin/python -m pip install -e . --no-deps           # makes src/ importable
 
-# 1 — data (network: data.binance.vision; ~353.6 MB / 1,824 files, several minutes to an hour)
-.venv/bin/python scripts/run_stage.py stage0_data --with-download
-#    per-symbol csv already in data/raw/: clean only, no network
+# 1 — clean the raw files into per-symbol csv (no network; needs data/raw/ from either route above)
 .venv/bin/python scripts/run_stage.py stage0_data
+#    add --with-download to fetch from the live archive instead of using data/raw/ — slower, and
+#    the resulting panel will not match the numbers in this README (see above)
 
 # 1b — rebuild both panels from data/raw/ with no network. There is no CLI for this: stage0 skips
 #      clean whenever data/processed/ holds only the two panel files, so it is a pair of library
@@ -309,8 +337,11 @@ pixel. So 161/161 is not reachable from this pipeline without touching the figur
 Nothing that feeds a reported number moved in any of this: the p-values, the chosen strategy and the
 expected-value gate are unaffected.
 
-Step 1's network download (`--with-download`) is the only part of this list still unverified: it needs
-data.binance.vision and ~354 MB, and the raw files are already on disk here.
+Step 1's network download (`--with-download`) was exercised on 2026-12-07 against an incremental copy
+of `data/raw/`. It works — and it is the one item in this list whose outcome is not a pass. The live
+archive now runs to 2026-11-30, thirty days beyond the frozen panel, so the download path builds a
+different dataset rather than a reproduction. The frozen archive described under *Where the data
+comes from* exists to close that gap.
 
 Data is downloaded from Binance's public archive and frozen by hash; `data/` is not committed, and
 `data/forward/` is deliberately outside the freeze manifest so that new data cannot contaminate the
@@ -370,3 +401,9 @@ artifacts/   per-stage outputs, figures, gate reports, forward/
    would rewrite its artifact set and none of them feeds a number that changes sign or crosses a
    threshold; sorting the column list the same way would be the fix if these files are ever
    regenerated for another reason.
+
+## License
+
+Code is MIT — see `LICENSE`. The raw files under `data/raw/` are Binance's public archive data,
+redistributed under Binance's terms rather than MIT, and bundled only so the frozen panel stays
+recomputable.
